@@ -5,19 +5,20 @@ import React, { createContext, useContext, useEffect, useState } from "react"
 type Lang = "en" | "th"
 
 const LangContext = createContext<{ lang: Lang; setLang: (l: Lang) => void }>({
-  lang: "en",
+  lang: "th",
   setLang: () => {},
 })
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("en")
+  // Thai first: the site opens in Thai unless the visitor previously chose English.
+  const [lang, setLangState] = useState<Lang>("th")
 
   useEffect(() => {
     try {
       const saved = localStorage.getItem("ptw-lang")
-      if (saved === "th") {
-        setLangState("th")
-        document.documentElement.lang = "th"
+      if (saved === "en") {
+        setLangState("en")
+        document.documentElement.lang = "en"
       }
     } catch {}
   }, [])

@@ -57,7 +57,7 @@ export const heroSlides: HeroSlide[] = [
     },
     ctaLabel: { en: "Request a Free Site Survey", th: "ขอสำรวจหน้างานฟรี" },
     ctaHref: "/contact",
-    video: { src: "/hero-sprinkler-v2.mp4", poster: null },
+    video: { src: "/hero-detector-install.mp4", poster: null },
   },
   {
     eyebrow: { en: "How we work", th: "ขั้นตอนการทำงานของเรา" },
@@ -71,6 +71,7 @@ export const heroSlides: HeroSlide[] = [
     },
     ctaLabel: { en: "See our process", th: "ดูขั้นตอนการทำงาน" },
     ctaHref: "/services",
+    video: { src: "/hero-panel-work.mp4", poster: null },
   },
   {
     eyebrow: { en: "Trusted partner brands", th: "แบรนด์พันธมิตรที่ไว้วางใจ" },
@@ -79,11 +80,12 @@ export const heroSlides: HeroSlide[] = [
       th: "อุปกรณ์ระดับโลก พร้อมทีมติดตั้งที่ดูแลต่อเนื่อง",
     },
     body: {
-      en: "We partner with leading fire safety brands and stand behind every product we supply, install and maintain.",
-      th: "เราร่วมงานกับแบรนด์ความปลอดภัยอัคคีภัยชั้นนำ และรับผิดชอบทุกอุปกรณ์ที่จัดหา ติดตั้ง และดูแล",
+      en: "We partner with leading fire safety brands — every product we supply is installed and serviced by our own technicians.",
+      th: "เราร่วมงานกับแบรนด์ความปลอดภัยอัคคีภัยชั้นนำ ทุกอุปกรณ์ที่จัดหาให้ ติดตั้งและดูแลโดยช่างเทคนิคของเราเอง",
     },
     ctaLabel: { en: "Explore partner brands", th: "ดูแบรนด์พันธมิตร" },
     ctaHref: "/products",
+    video: { src: "/hero-equipment.mp4", poster: null },
   },
   {
     eyebrow: { en: "25 years of trust", th: "25 ปีแห่งความไว้วางใจ" },
@@ -97,6 +99,7 @@ export const heroSlides: HeroSlide[] = [
     },
     ctaLabel: { en: "Read our story", th: "อ่านเรื่องราวของเรา" },
     ctaHref: "/company",
+    video: { src: "/hero-testing.mp4", poster: null },
   },
   {
     eyebrow: { en: "Join our team", th: "ร่วมงานกับเรา" },
@@ -110,5 +113,6 @@ export const heroSlides: HeroSlide[] = [
     },
     ctaLabel: { en: "See open positions", th: "ดูตำแหน่งงานที่เปิดรับ" },
     ctaHref: "/careers",
+    video: { src: "/hero-scaffolding-team.mp4", poster: null },
   },
 ]

@@ -48,7 +48,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="th"
       data-scroll-behavior="smooth"
       className={`${lexend.variable} ${sourceSans.variable} ${notoThai.variable} ${kanit.variable} h-full antialiased`}
     >
