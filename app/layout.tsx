@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { ViewTransition } from "react";
 import { Lexend, Source_Sans_3, Noto_Sans_Thai, Kanit } from "next/font/google";
 import { LanguageProvider } from "@/components/language";
@@ -39,6 +39,14 @@ export const metadata: Metadata = {
   description:
     "Fire alarm, fire suppression, inspection and fire safety engineering in Thailand since 2000. NFPA-based design, licensed engineers, nationwide service from Bangkok.",
   icons: { icon: "/logo.png" },
+};
+
+// This site has no dark theme — without this, browsers/OSes with a system
+// dark-mode preference will "force dark" the page themselves, which can
+// reinterpret near-black brand colors (e.g. navy-900) as brighter, more
+// saturated hues (headings rendering as vivid blue instead of near-black).
+export const viewport: Viewport = {
+  colorScheme: "light",
 };
 
 export default function RootLayout({
