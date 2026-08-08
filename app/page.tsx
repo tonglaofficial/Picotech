@@ -3,7 +3,6 @@ import { HeroCarousel } from "@/components/hero-carousel"
 import { Stats } from "@/components/sections/hero"
 import { CompanyProfile } from "@/components/sections/company-profile"
 import {
-  ServicesTeaser,
   PartnersTeaser,
   CompanyTeaser,
   CareersTeaser,
@@ -20,7 +19,6 @@ export default function HomePage() {
       <IntroOverlay />
       <HeroCarousel />
       <CompanyProfile />
-      <ServicesTeaser />
       <PartnersTeaser />
       <Stats />
       <CompanyTeaser />

@@ -4,25 +4,14 @@ import Link from "next/link"
 import { Bi, L } from "@/components/language"
 import { Reveal } from "@/components/reveal"
 import { PartnerNetwork } from "@/components/sections/partners"
-import { getJobs, getPartners, getWorkflows } from "@/lib/content"
+import { getJobs, getPartners } from "@/lib/content"
 import {
   ArrowRight,
-  PenTool,
-  Wrench,
-  ShieldCheck,
-  Puzzle,
   MapPin,
   Clock,
   GraduationCap,
   Quote,
 } from "lucide-react"
-
-const workflowIcons = {
-  design: PenTool,
-  install: Wrench,
-  pm: ShieldCheck,
-  other: Puzzle,
-} as const
 
 function Eyebrow({ en, th }: { en: string; th: string }) {
   return (
@@ -42,62 +31,6 @@ function SectionLink({ href, en, th }: { href: string; en: string; th: string })
       <Bi en={en} th={th} />
       <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
     </Link>
-  )
-}
-
-/** Home teaser: the four Workflows, each linking to its Process Diagram. */
-export function ServicesTeaser() {
-  const workflows = getWorkflows()
-  return (
-    <section className="py-24">
-      <div className="mx-auto max-w-6xl px-6 text-center">
-        <Reveal>
-          <Eyebrow en="Our Services" th="บริการของเรา" />
-          <h2 className="text-3xl font-semibold text-navy-900 md:text-4xl">
-            <Bi
-              en="Four workflows, each with a transparent process"
-              th="สี่งานหลัก ทุกงานมีขั้นตอนโปร่งใสให้ดูก่อนจ้าง"
-            />
-          </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-slate-600">
-            <Bi
-              en="Every service is delivered step-by-step against a documented diagram — see exactly what happens from first survey to handover."
-              th="ทุกบริการส่งมอบตามแผนภาพขั้นตอนที่ชัดเจน เห็นได้เลยว่าเกิดอะไรขึ้นตั้งแต่สำรวจครั้งแรกจนถึงส่งมอบ"
-            />
-          </p>
-        </Reveal>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {workflows.map((w, i) => {
-            const Icon = workflowIcons[w.slug as keyof typeof workflowIcons] ?? Puzzle
-            return (
-              <Reveal key={w.slug} delay={i * 70}>
-                <Link
-                  href={`/services#${w.slug}`}
-                  className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-7 text-left shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-green-deep/40 hover:shadow-xl"
-                >
-                  <div className="mb-4 grid h-13 w-13 place-items-center rounded-xl bg-brand-green-deep/10 p-3 text-brand-green-deep">
-                    <Icon size={26} strokeWidth={1.8} />
-                  </div>
-                  <span className="font-heading text-[11px] font-bold tracking-widest text-slate-400">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="mt-1 font-heading text-lg font-semibold text-navy-900">
-                    <L text={w.title} />
-                  </h3>
-                  <p className="mt-2 flex-1 text-sm text-slate-600">
-                    <L text={w.summary} />
-                  </p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 font-heading text-sm font-semibold text-brand-green-deep">
-                    <Bi en={`${w.steps.length}-step process`} th={`ดูขั้นตอนทั้ง ${w.steps.length} ขั้น`} />
-                    <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
-                  </span>
-                </Link>
-              </Reveal>
-            )
-          })}
-        </div>
-      </div>
-    </section>
   )
 }
 
