@@ -43,7 +43,7 @@ export function FitHeading({
   }, [text, minScale])
 
   return (
-    <Tag ref={ref as never} className={`block whitespace-nowrap ${className}`}>
+    <Tag ref={ref as never} className={`block w-full whitespace-nowrap ${className}`}>
       {text}
     </Tag>
   )

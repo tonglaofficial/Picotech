@@ -9,7 +9,23 @@ import { ArrowRight, Award, Building2, ChevronDown, ChevronLeft, ChevronRight, S
 
 const statIcons = [Award, Building2, ShieldCheck] as const
 
-const INTERVAL_MS = 6000
+const INTERVAL_MS = 9000
+
+// Which slide is mid-exit and which way the carousel is moving, bundled with
+// the active index so all three update in the same commit — keeping this out
+// of refs mutated inside the updater avoids desync under React's double-invoke
+// of state updaters (e.g. two auto-advances landing close together left a
+// slide's opacity and transform reflecting different transitions).
+type CarouselState = { index: number; prevIndex: number; direction: 1 | -1 }
+
+function moveTo(total: number, state: CarouselState, target: number): CarouselState {
+  const normalized = ((target % total) + total) % total
+  if (normalized === state.index) return state
+  const forwardDist = (normalized - state.index + total) % total
+  const backwardDist = (state.index - normalized + total) % total
+  const direction = forwardDist <= backwardDist ? 1 : -1
+  return { index: normalized, prevIndex: state.index, direction }
+}
 
 /** Home Widget — the hero carousel summarising the whole site, one slide per selling point. */
 export function HeroCarousel() {
@@ -19,14 +35,13 @@ export function HeroCarousel() {
   // Three headline stats for the card's proof row — years, projects, emergency coverage.
   const allStats = getStats()
   const cardStats = [allStats[0], allStats[1], allStats[3]]
-  const [index, setIndex] = useState(0)
+  const [{ index, prevIndex, direction }, setCarousel] = useState<CarouselState>({
+    index: 0,
+    prevIndex: 0,
+    direction: 1,
+  })
   const timer = useRef<ReturnType<typeof setInterval> | null>(null)
   const reducedMotion = useRef(false)
-  // Which slide is mid-exit and which way the carousel is moving, so the
-  // incoming/outgoing pair can slide past each other instead of just fading
-  // in place — read during render, written from `go`/`advance` below.
-  const prevIndexRef = useRef(0)
-  const directionRef = useRef<1 | -1>(1)
 
   // Unique background videos across slides; each slide falls back to heroVideo.
   const videos = slides.reduce<NonNullable<typeof heroVideo>[]>((list, s) => {
@@ -54,45 +69,29 @@ export function HeroCarousel() {
     })
   }, [activeSrc])
 
-  // Records which slide is leaving and which direction we're travelling,
-  // then commits the new index — both refs are read synchronously by the
-  // render that follows, so the transition always animates the correct way.
-  const moveTo = useCallback(
-    (total: number, current: number, target: number) => {
-      const normalized = ((target % total) + total) % total
-      if (normalized === current) return normalized
-      prevIndexRef.current = current
-      const forwardDist = (normalized - current + total) % total
-      const backwardDist = (current - normalized + total) % total
-      directionRef.current = forwardDist <= backwardDist ? 1 : -1
-      return normalized
-    },
-    []
-  )
-
   const go = useCallback(
-    (next: number) => setIndex((current) => moveTo(slides.length, current, next)),
-    [slides.length, moveTo]
+    (next: number) => setCarousel((state) => moveTo(slides.length, state, next)),
+    [slides.length]
   )
 
   // Endless loop: advance every INTERVAL_MS, wrapping from the last slide to the first.
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
     timer.current = setInterval(
-      () => setIndex((current) => moveTo(slides.length, current, current + 1)),
+      () => setCarousel((state) => moveTo(slides.length, state, state.index + 1)),
       INTERVAL_MS
     )
     return () => {
       if (timer.current) clearInterval(timer.current)
     }
-  }, [slides.length, moveTo])
+  }, [slides.length])
 
   return (
     <section
       ref={sectionRef}
       aria-roledescription="carousel"
       aria-label={t("Highlights", "ไฮไลต์")}
-      className="relative flex min-h-svh flex-col justify-center overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800"
+      className="relative flex min-h-[112svh] flex-col justify-center overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800"
     >
       {videos.length > 0 && (
         <>
@@ -159,11 +158,11 @@ export function HeroCarousel() {
 
       <div className="relative mx-auto w-full max-w-5xl px-6 py-24">
         {/* content sits directly on the background liquid-glass layer — no front frame */}
-        <div className="mx-auto grid max-w-2xl px-7 py-10 text-center md:px-12 md:py-12">
+        <div className="mx-auto grid grid-cols-1 max-w-2xl px-7 py-10 text-center md:px-12 md:py-12">
           {slides.map((s, i) => {
             const isActive = i === index
-            const isLeaving = !isActive && i === prevIndexRef.current
-            const dir = directionRef.current
+            const isLeaving = !isActive && i === prevIndex
+            const dir = direction
             // Inactive slides rest on the side they'll enter from; the one
             // that just left drifts out the opposite way — so advancing
             // reads left-to-right and going back reverses it.
