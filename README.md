@@ -1,4 +1,4 @@
-# Picotech
+# Thalia
 
 Corporate website for Pico Technology World Co., Ltd. — a Bangkok fire protection engineering firm. Bilingual (EN/TH), built with Next.js, TypeScript, and Tailwind CSS.
 
