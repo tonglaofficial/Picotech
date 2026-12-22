@@ -8,13 +8,12 @@
 import { workflows } from "./workflows"
 import { jobs } from "./jobs"
 import {
+  clientSectors,
   companyFacts,
   isoCertificates,
   isoScope,
   milestones,
   mission,
-  referenceGroups,
-  referenceProjects,
 } from "./company"
 import { heroPhotos, heroSlides, siteInfo, stats } from "./site"
 
@@ -46,5 +45,5 @@ export function getHeroPhotos() {
 
 /** Facts taken from the Company Profile. */
 export function getCompanyProfile() {
-  return { companyFacts, isoCertificates, isoScope, milestones, mission, referenceGroups, referenceProjects }
+  return { clientSectors, companyFacts, isoCertificates, isoScope, milestones, mission }
 }

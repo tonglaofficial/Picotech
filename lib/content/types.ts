@@ -54,7 +54,14 @@ export type Milestone = { year: Localized; title: Localized; body: Localized }
 
 export type ReferenceProject = { year: Localized; client: Localized; work: Localized }
 
-export type ReferenceGroup = { system: Localized; clients: Localized[] }
+export type SectorClient = { name: Localized; work: Localized }
+
+export type ClientSector = {
+  name: Localized
+  clients: SectorClient[]
+  /** Work in this sector backed by a contract, purchase order or certificate. */
+  projects: ReferenceProject[]
+}
 
 export type IsoCertificate = {
   standard: string

@@ -1,4 +1,4 @@
-import type { CompanyFact, IsoCertificate, Milestone, ReferenceGroup, ReferenceProject } from "./types"
+import type { ClientSector, CompanyFact, IsoCertificate, Milestone } from "./types"
 
 /** Source for everything in this file: Company Profile 2026 (PDF, 22 Dec 2026). */
 
@@ -50,129 +50,161 @@ export const milestones: Milestone[] = [
   },
 ]
 
-export const referenceProjects: ReferenceProject[] = [
+/** Clients and documented projects grouped by type of business (grouping is ours, not in the profile). */
+export const clientSectors: ClientSector[] = [
   {
-    year: { en: "5-year contract", th: "สัญญา 5 ปี" },
-    client: { en: "PTT Digital Solutions", th: "PTT Digital Solutions" },
-    work: {
-      en: "CCTV installation and maintenance at 8 oil depots and aviation refuelling stations",
-      th: "ติดตั้งและบำรุงรักษาระบบโทรทัศน์วงจรปิด คลังน้ำมันและสถานีเติมน้ำมันอากาศยาน 8 คลัง",
-    },
-  },
-  {
-    year: { en: "2022", th: "2565" },
-    client: { en: "Kamnoetvidya Science Academy (KVIS)", th: "โรงเรียนกำเนิดวิทย์ (KVIS)" },
-    work: {
-      en: "CCTV, access control and barrier gate maintenance",
-      th: "บำรุงรักษาอุปกรณ์ระบบ CCTV ระบบ Access Control และระบบ Barrier Gate ประจำปีการศึกษา 2565",
-    },
-  },
-  {
-    year: { en: "2021", th: "2564" },
-    client: { en: "Vidyasirimedhi Institute (VISTEC)", th: "สถาบันวิทยสิริเมธี (VISTEC)" },
-    work: {
-      en: "Network and CCTV installation and maintenance, Faculty Center building (T4)",
-      th: "ติดตั้งและบำรุงรักษาระบบ Network และ CCTV อาคาร Faculty Center (T4)",
-    },
-  },
-  {
-    year: { en: "2020", th: "2563" },
-    client: { en: "PTT Oil and Retail Business (OR)", th: "ปตท. น้ำมันและการค้าปลีก (OR)" },
-    work: {
-      en: "Fire alarm and fire suppression upgrade, Saraburi oil depot",
-      th: "ปรับปรุงระบบแจ้งเหตุเพลิงไหม้และระบบดับเพลิง คลังน้ำมันสระบุรี",
-    },
-  },
-  {
-    year: { en: "2020", th: "2563" },
-    client: { en: "PTT", th: "ปตท." },
-    work: {
-      en: "CCTV maintenance at 15 NGV mother stations",
-      th: "บำรุงรักษาระบบ CCTV ในสถานีก๊าซธรรมชาติหลัก NGV 15 สถานี",
-    },
-  },
-  {
-    year: { en: "2019", th: "2562" },
-    client: { en: "PTT Oil and Retail Business (OR)", th: "ปตท. น้ำมันและการค้าปลีก (OR)" },
-    work: {
-      en: "Fire alarm upgrade, Lam Luk Ka oil depot",
-      th: "ปรับปรุงระบบแจ้งเหตุเพลิงไหม้ คลังน้ำมันลำลูกกา",
-    },
-  },
-  {
-    year: { en: "2019", th: "2562" },
-    client: { en: "PTT Oil and Retail Business (OR)", th: "ปตท. น้ำมันและการค้าปลีก (OR)" },
-    work: {
-      en: "Fire alarm upgrade and installation, Khon Kaen and Surat Thani petroleum depots",
-      th: "ปรับปรุงและติดตั้งระบบแจ้งเหตุเพลิงไหม้ คลังปิโตรเลียมขอนแก่น และคลังปิโตรเลียมสุราษฎร์ธานี",
-    },
-  },
-  {
-    year: { en: "2019", th: "2562" },
-    client: { en: "CAT Telecom", th: "กสท โทรคมนาคม (CAT)" },
-    work: { en: "CCTV expansion, 1 system", th: "Expansion CCTV 1 ระบบ" },
-  },
-  {
-    year: { en: "2015", th: "2558" },
-    client: { en: "PTT", th: "ปตท." },
-    work: {
-      en: "CCTV supply and installation at 15 NGV mother stations (expansion)",
-      th: "จัดซื้อพร้อมติดตั้งระบบ CCTV ในสถานีก๊าซธรรมชาติหลัก NGV ส่วนขยายเพิ่มเติม 15 สถานี",
-    },
-  },
-  {
-    year: { en: "2015", th: "2558" },
-    client: { en: "PTT ICT Solutions", th: "PTT ICT Solutions" },
-    work: { en: "CCTV and access control installation", th: "ติดตั้งระบบ CCTV และ Access Control" },
-  },
-]
-
-export const referenceGroups: ReferenceGroup[] = [
-  {
-    system: { en: "Fire alarm", th: "ระบบแจ้งเหตุเพลิงไหม้" },
+    name: { en: "Industrial", th: "อุตสาหกรรมและโรงงาน" },
     clients: [
-      { en: "BTS SkyTrain, 11 stations", th: "รถไฟฟ้าบีทีเอส 11 สถานี" },
-      { en: "Bank of Thailand (Khon Kaen)", th: "ธนาคารแห่งประเทศไทย (ขอนแก่น)" },
-      { en: "Electricity Generating Authority of Thailand", th: "การไฟฟ้าฝ่ายผลิตแห่งประเทศไทย" },
-      { en: "Provincial Electricity Authority", th: "การไฟฟ้าส่วนภูมิภาค" },
-      { en: "Metropolitan Electricity Authority", th: "การไฟฟ้านครหลวง" },
-      { en: "Srinagarind Hospital", th: "โรงพยาบาลศรีนครินทร์" },
-      { en: "Bumrungrad International Hospital", th: "โรงพยาบาลบำรุงราษฎร์ อินเตอร์เนชั่นแนล" },
-      { en: "PTT Si Racha, Khao Bo Ya and Wang Noi", th: "ปตท. ศรีราชา เขาบ่อยา และวังน้อย" },
+      { name: { en: "Mitsubishi Motors (Thailand)", th: "Mitsubishi Motors (Thailand)" }, work: { en: "CCTV", th: "CCTV" } },
+      { name: { en: "Nissan Powertrain (Thailand)", th: "Nissan Powertrain (Thailand)" }, work: { en: "CCTV", th: "CCTV" } },
+      { name: { en: "Bridgestone NCR", th: "Bridgestone NCR" }, work: { en: "Fire suppression", th: "ดับเพลิงอัตโนมัติ" } },
+      { name: { en: "Apollo Factory", th: "Apollo Factory" }, work: { en: "Fire suppression", th: "ดับเพลิงอัตโนมัติ" } },
+      { name: { en: "Thai Swedish Assembly", th: "Thai Swedish Assembly" }, work: { en: "Public address and access control", th: "เสียงประกาศและควบคุมการเข้า-ออก" } },
+      { name: { en: "Johnson Controls World Services (Thailand)", th: "Johnson Controls World Services (Thailand)" }, work: { en: "CCTV", th: "CCTV" } },
+      { name: { en: "Italthai Engineering", th: "อิตัลไทยเอ็นจิเนียริ่ง" }, work: { en: "CCTV", th: "CCTV" } },
+    ],
+    projects: [],
+  },
+  {
+    name: { en: "Energy and utilities", th: "พลังงานและสาธารณูปโภค" },
+    clients: [
+      { name: { en: "PTT Si Racha, Khao Bo Ya and Wang Noi", th: "ปตท. ศรีราชา เขาบ่อยา และวังน้อย" }, work: { en: "Fire alarm", th: "แจ้งเหตุเพลิงไหม้" } },
+      { name: { en: "PTT NGV mother stations", th: "ปตท. สถานีก๊าซธรรมชาติหลัก NGV" }, work: { en: "CCTV", th: "CCTV" } },
+      { name: { en: "PTT Oil and Retail Business (OR)", th: "ปตท. น้ำมันและการค้าปลีก (OR)" }, work: { en: "Fire alarm and fire suppression", th: "แจ้งเหตุเพลิงไหม้และดับเพลิง" } },
+      { name: { en: "PTT Digital Solutions and PTT ICT Solutions", th: "PTT Digital Solutions และ PTT ICT Solutions" }, work: { en: "CCTV and access control", th: "CCTV และ Access Control" } },
+      { name: { en: "The Shell Company of Thailand", th: "The Shell Company of Thailand" }, work: { en: "CCTV", th: "CCTV" } },
+      { name: { en: "Electricity Generating Authority of Thailand", th: "การไฟฟ้าฝ่ายผลิตแห่งประเทศไทย" }, work: { en: "Fire alarm", th: "แจ้งเหตุเพลิงไหม้" } },
+      { name: { en: "Metropolitan Electricity Authority", th: "การไฟฟ้านครหลวง" }, work: { en: "Fire alarm", th: "แจ้งเหตุเพลิงไหม้" } },
+      { name: { en: "Provincial Electricity Authority", th: "การไฟฟ้าส่วนภูมิภาค" }, work: { en: "Fire alarm", th: "แจ้งเหตุเพลิงไหม้" } },
+    ],
+    projects: [
+      {
+        year: { en: "5-year contract", th: "สัญญา 5 ปี" },
+        client: { en: "PTT Digital Solutions", th: "PTT Digital Solutions" },
+        work: {
+          en: "CCTV installation and maintenance at 8 oil depots and aviation refuelling stations",
+          th: "ติดตั้งและบำรุงรักษาระบบโทรทัศน์วงจรปิด คลังน้ำมันและสถานีเติมน้ำมันอากาศยาน 8 คลัง",
+        },
+      },
+      {
+        year: { en: "2020", th: "2563" },
+        client: { en: "PTT Oil and Retail Business (OR)", th: "ปตท. น้ำมันและการค้าปลีก (OR)" },
+        work: {
+          en: "Fire alarm and fire suppression upgrade, Saraburi oil depot",
+          th: "ปรับปรุงระบบแจ้งเหตุเพลิงไหม้และระบบดับเพลิง คลังน้ำมันสระบุรี",
+        },
+      },
+      {
+        year: { en: "2020", th: "2563" },
+        client: { en: "PTT", th: "ปตท." },
+        work: {
+          en: "CCTV maintenance at 15 NGV mother stations",
+          th: "บำรุงรักษาระบบ CCTV ในสถานีก๊าซธรรมชาติหลัก NGV 15 สถานี",
+        },
+      },
+      {
+        year: { en: "2019", th: "2562" },
+        client: { en: "PTT Oil and Retail Business (OR)", th: "ปตท. น้ำมันและการค้าปลีก (OR)" },
+        work: {
+          en: "Fire alarm upgrade, Lam Luk Ka oil depot",
+          th: "ปรับปรุงระบบแจ้งเหตุเพลิงไหม้ คลังน้ำมันลำลูกกา",
+        },
+      },
+      {
+        year: { en: "2019", th: "2562" },
+        client: { en: "PTT Oil and Retail Business (OR)", th: "ปตท. น้ำมันและการค้าปลีก (OR)" },
+        work: {
+          en: "Fire alarm upgrade and installation, Khon Kaen and Surat Thani petroleum depots",
+          th: "ปรับปรุงและติดตั้งระบบแจ้งเหตุเพลิงไหม้ คลังปิโตรเลียมขอนแก่น และคลังปิโตรเลียมสุราษฎร์ธานี",
+        },
+      },
+      {
+        year: { en: "2015", th: "2558" },
+        client: { en: "PTT", th: "ปตท." },
+        work: {
+          en: "CCTV supply and installation at 15 NGV mother stations (expansion)",
+          th: "จัดซื้อพร้อมติดตั้งระบบ CCTV ในสถานีก๊าซธรรมชาติหลัก NGV ส่วนขยายเพิ่มเติม 15 สถานี",
+        },
+      },
+      {
+        year: { en: "2015", th: "2558" },
+        client: { en: "PTT ICT Solutions", th: "PTT ICT Solutions" },
+        work: { en: "CCTV and access control installation", th: "ติดตั้งระบบ CCTV และ Access Control" },
+      },
     ],
   },
   {
-    system: { en: "Fire suppression", th: "ระบบดับเพลิงอัตโนมัติ" },
+    name: { en: "Hospitals", th: "โรงพยาบาล" },
     clients: [
-      { en: "Advanced Info Service", th: "Advanced Info Service" },
-      { en: "Krungsri Ayutthaya Bank", th: "Krungsri Ayutthaya Bank" },
-      { en: "Bridgestone NCR", th: "Bridgestone NCR" },
-      { en: "Interlink Tower", th: "Interlink Tower" },
-      { en: "Apollo Factory", th: "Apollo Factory" },
-      { en: "Century The Movie Plaza 2", th: "Century The Movie Plaza 2" },
+      { name: { en: "Bumrungrad International Hospital", th: "โรงพยาบาลบำรุงราษฎร์ อินเตอร์เนชั่นแนล" }, work: { en: "Fire alarm", th: "แจ้งเหตุเพลิงไหม้" } },
+      { name: { en: "Srinagarind Hospital", th: "โรงพยาบาลศรีนครินทร์" }, work: { en: "Fire alarm", th: "แจ้งเหตุเพลิงไหม้" } },
+    ],
+    projects: [],
+  },
+  {
+    name: { en: "Education", th: "สถานศึกษา" },
+    clients: [
+      { name: { en: "VISTEC and KVIS", th: "VISTEC และ KVIS" }, work: { en: "CCTV, network, public address and access control", th: "CCTV, Network, เสียงประกาศ และควบคุมการเข้า-ออก" } },
+      { name: { en: "Srinakharinwirot University (Ongkharak)", th: "มหาวิทยาลัยศรีนครินทรวิโรฒ (องครักษ์)" }, work: { en: "Public address and access control", th: "เสียงประกาศและควบคุมการเข้า-ออก" } },
+    ],
+    projects: [
+      {
+        year: { en: "2022", th: "2565" },
+        client: { en: "Kamnoetvidya Science Academy (KVIS)", th: "โรงเรียนกำเนิดวิทย์ (KVIS)" },
+        work: {
+          en: "CCTV, access control and barrier gate maintenance",
+          th: "บำรุงรักษาอุปกรณ์ระบบ CCTV ระบบ Access Control และระบบ Barrier Gate ประจำปีการศึกษา 2565",
+        },
+      },
+      {
+        year: { en: "2021", th: "2564" },
+        client: { en: "Vidyasirimedhi Institute (VISTEC)", th: "สถาบันวิทยสิริเมธี (VISTEC)" },
+        work: {
+          en: "Network and CCTV installation and maintenance, Faculty Center building (T4)",
+          th: "ติดตั้งและบำรุงรักษาระบบ Network และ CCTV อาคาร Faculty Center (T4)",
+        },
+      },
     ],
   },
   {
-    system: { en: "CCTV", th: "โทรทัศน์วงจรปิด" },
+    name: { en: "Transport and telecom", th: "ขนส่งและโทรคมนาคม" },
     clients: [
-      { en: "PTT NGV, 13 mother stations", th: "PTT NGV 13 สถานีก๊าซธรรมชาติหลัก" },
-      { en: "The Shell Company of Thailand", th: "The Shell Company of Thailand" },
-      { en: "Johnson Controls World Services (Thailand)", th: "Johnson Controls World Services (Thailand)" },
-      { en: "Mitsubishi Motors (Thailand)", th: "Mitsubishi Motors (Thailand)" },
-      { en: "Nissan Powertrain (Thailand)", th: "Nissan Powertrain (Thailand)" },
-      { en: "Italthai Engineering", th: "อิตัลไทยเอ็นจิเนียริ่ง" },
+      { name: { en: "BTS SkyTrain, 11 stations", th: "รถไฟฟ้าบีทีเอส 11 สถานี" }, work: { en: "Fire alarm", th: "แจ้งเหตุเพลิงไหม้" } },
+      { name: { en: "Advanced Info Service", th: "Advanced Info Service" }, work: { en: "Fire suppression", th: "ดับเพลิงอัตโนมัติ" } },
+      { name: { en: "CAT Telecom", th: "กสท โทรคมนาคม (CAT)" }, work: { en: "CCTV", th: "CCTV" } },
+    ],
+    projects: [
+      {
+        year: { en: "2019", th: "2562" },
+        client: { en: "CAT Telecom", th: "กสท โทรคมนาคม (CAT)" },
+        work: { en: "CCTV expansion, 1 system", th: "Expansion CCTV 1 ระบบ" },
+      },
     ],
   },
   {
-    system: { en: "Public address and access control", th: "เสียงประกาศและควบคุมการผ่านเข้า-ออก" },
+    name: { en: "Banks", th: "ธนาคาร" },
     clients: [
-      { en: "United Overseas Bank (Thai)", th: "United Overseas Bank (Thai)" },
-      { en: "Thai Swedish Assembly", th: "Thai Swedish Assembly" },
-      { en: "C.P. Retailing and Marketing", th: "C.P. Retailing and Marketing" },
-      { en: "Ban Suan Municipality, Chonburi", th: "เทศบาลบ้านสวน จ.ชลบุรี" },
-      { en: "VISTEC and KVIS", th: "VISTEC และ KVIS" },
-      { en: "Srinakharinwirot University (Ongkharak)", th: "มหาวิทยาลัยศรีนครินทรวิโรฒ (องครักษ์)" },
+      { name: { en: "Bank of Thailand (Khon Kaen)", th: "ธนาคารแห่งประเทศไทย (ขอนแก่น)" }, work: { en: "Fire alarm", th: "แจ้งเหตุเพลิงไหม้" } },
+      { name: { en: "Krungsri Ayutthaya Bank", th: "Krungsri Ayutthaya Bank" }, work: { en: "Fire suppression", th: "ดับเพลิงอัตโนมัติ" } },
+      { name: { en: "United Overseas Bank (Thai)", th: "United Overseas Bank (Thai)" }, work: { en: "Public address and access control", th: "เสียงประกาศและควบคุมการเข้า-ออก" } },
     ],
+    projects: [],
+  },
+  {
+    name: { en: "Commercial and retail", th: "อาคารพาณิชย์และค้าปลีก" },
+    clients: [
+      { name: { en: "Interlink Tower", th: "Interlink Tower" }, work: { en: "Fire suppression", th: "ดับเพลิงอัตโนมัติ" } },
+      { name: { en: "Century The Movie Plaza 2", th: "Century The Movie Plaza 2" }, work: { en: "Fire suppression", th: "ดับเพลิงอัตโนมัติ" } },
+      { name: { en: "C.P. Retailing and Marketing", th: "C.P. Retailing and Marketing" }, work: { en: "Public address and access control", th: "เสียงประกาศและควบคุมการเข้า-ออก" } },
+    ],
+    projects: [],
+  },
+  {
+    name: { en: "Local government", th: "หน่วยงานท้องถิ่น" },
+    clients: [
+      { name: { en: "Ban Suan Municipality, Chonburi", th: "เทศบาลบ้านสวน จ.ชลบุรี" }, work: { en: "Public address and access control", th: "เสียงประกาศและควบคุมการเข้า-ออก" } },
+    ],
+    projects: [],
   },
 ]
 

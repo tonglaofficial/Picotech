@@ -14,20 +14,47 @@ const standards = [
 ]
 
 export function Projects() {
-  const { referenceGroups, referenceProjects } = getCompanyProfile()
+  const { clientSectors } = getCompanyProfile()
   return (
     <section id="projects" className="scroll-mt-16 py-24">
       <div className="mx-auto max-w-6xl px-6">
         <Reveal className="text-center">
           <span className="mb-3 inline-flex items-center gap-2 font-heading text-xs font-semibold uppercase tracking-[0.14em] text-brand-blue">
             <span className="h-0.5 w-7 bg-brand-green" />
-            <Bi en="Selected projects" th="ผลงานที่ผ่านมา" />
+            <Bi en="Our work" th="ผลงานที่ผ่านมา" />
           </span>
           <h2 className="text-3xl font-semibold text-navy-900 md:text-4xl">
-            <Bi
-              en="Documented projects"
-              th="งานที่มีเอกสารอ้างอิง"
-            />
+            <Bi en="Clients by type of business" th="ลูกค้าแยกตามประเภทธุรกิจ" />
+          </h2>
+        </Reveal>
+        <Reveal>
+          <div className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+            {clientSectors.map((s) => (
+              <div key={s.name.en}>
+                <h3 className="border-b-2 border-brand-blue pb-3 font-heading text-lg font-semibold text-navy-900">
+                  <L text={s.name} />
+                </h3>
+                <ul className="mt-4 space-y-3">
+                  {s.clients.map((c) => (
+                    <li key={c.name.en}>
+                      <span className="block text-navy-900">
+                        <L text={c.name} />
+                      </span>
+                      <span className="block text-sm text-slate-500">
+                        <L text={c.work} />
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+
+        {/* Documented projects, by the same sectors */}
+        <Reveal className="mt-20 text-center">
+          <h2 className="text-3xl font-semibold text-navy-900">
+            <Bi en="Documented projects" th="งานที่มีเอกสารอ้างอิง" />
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-slate-600">
             <Bi
@@ -37,43 +64,33 @@ export function Projects() {
           </p>
         </Reveal>
         <Reveal>
-          <ol className="mt-12 divide-y divide-slate-200 border-y border-slate-200">
-            {referenceProjects.map((p) => (
-              <li key={p.client.en + p.work.en} className="grid gap-x-6 gap-y-1 py-4 md:grid-cols-[8rem_16rem_1fr]">
-                <span className="font-heading text-sm font-semibold text-brand-green-deep">
-                  <L text={p.year} />
-                </span>
-                <h3 className="font-heading font-semibold text-navy-900">
-                  <L text={p.client} />
-                </h3>
-                <p className="text-slate-600">
-                  <L text={p.work} />
-                </p>
-              </li>
-            ))}
-          </ol>
-        </Reveal>
-
-        {/* Reference clients by system */}
-        <Reveal className="mt-20">
-          <h2 className="text-center text-3xl font-semibold text-navy-900">
-            <Bi en="Reference clients by system" th="ผลงานอ้างอิงแยกตามระบบ" />
-          </h2>
-          <div className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-            {referenceGroups.map((g) => (
-              <div key={g.system.en}>
-                <h3 className="border-b-2 border-brand-blue pb-3 font-heading font-semibold text-navy-900 lg:min-h-[3.9rem]">
-                  <L text={g.system} />
-                </h3>
-                <ul className="mt-4 space-y-2 text-sm text-slate-600">
-                  {g.clients.map((c) => (
-                    <li key={c.en}>
-                      <L text={c} />
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+          <div className="mt-10 divide-y divide-slate-200 border-y border-slate-200">
+            {clientSectors
+              .filter((s) => s.projects.length > 0)
+              .map((s) => (
+                <div key={s.name.en} className="grid gap-x-8 gap-y-4 py-8 md:grid-cols-[14rem_1fr]">
+                  <h3 className="font-heading text-lg font-semibold text-navy-900">
+                    <L text={s.name} />
+                  </h3>
+                  <ol className="space-y-5">
+                    {s.projects.map((p) => (
+                      <li key={p.client.en + p.work.en} className="grid gap-x-6 gap-y-1 sm:grid-cols-[1fr_7rem]">
+                        <div>
+                          <p className="text-navy-900">
+                            <L text={p.work} />
+                          </p>
+                          <p className="text-sm text-slate-500">
+                            <L text={p.client} />
+                          </p>
+                        </div>
+                        <span className="font-heading text-sm font-semibold text-brand-green-deep sm:text-right">
+                          <L text={p.year} />
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              ))}
           </div>
         </Reveal>
 
