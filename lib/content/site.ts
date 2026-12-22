@@ -69,7 +69,7 @@ export const heroSlides: HeroSlide[] = [
       en: "Every workflow — design, installation, preventive maintenance — follows a documented step-by-step process you can see before you hire us.",
       th: "ทุกงาน ไม่ว่าออกแบบ ติดตั้ง หรือบำรุงรักษาเชิงป้องกัน มีขั้นตอนการทำงานชัดเจนที่คุณเห็นได้ก่อนตัดสินใจจ้าง",
     },
-    ctaLabel: { en: "See our process", th: "ดูขั้นตอนการทำงาน" },
+    ctaLabel: { en: "See our services", th: "ดูบริการของเรา" },
     ctaHref: "/services",
     video: { src: "/hero-panel-work.mp4", poster: null },
   },

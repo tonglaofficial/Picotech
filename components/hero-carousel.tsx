@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { Bi, L, useLang } from "@/components/language"
-import { FitHeading } from "@/components/fit-heading"
 import { getHeroSlides, getSiteInfo, getStats } from "@/lib/content"
 import { ArrowRight, Award, Building2, ChevronDown, ChevronLeft, ChevronRight, ShieldCheck } from "lucide-react"
 
@@ -166,6 +165,7 @@ export function HeroCarousel() {
             // Inactive slides rest on the side they'll enter from; the one
             // that just left drifts out the opposite way — so advancing
             // reads left-to-right and going back reverses it.
+            const Title = i === 0 ? "h1" : "h2"
             const offsetX = isActive ? 0 : isLeaving ? -dir * 28 : dir * 28
             return (
               <div
@@ -180,10 +180,9 @@ export function HeroCarousel() {
                   <span className="h-2 w-2 animate-pulse rounded-full bg-brand-green" />
                   <L text={s.eyebrow} />
                 </p>
-                <FitHeading
-                  text={tl(s.title)}
-                  className="mx-auto max-w-full font-bold leading-tight text-white text-[clamp(1.4rem,3.6vw,3rem)]"
-                />
+                <Title className="text-balance text-[1.625rem] font-bold leading-tight text-white md:text-4xl">
+                  {tl(s.title)}
+                </Title>
                 <p className="mx-auto mt-4 max-w-lg text-base text-slate-300 md:text-lg">
                   <L text={s.body} />
                 </p>

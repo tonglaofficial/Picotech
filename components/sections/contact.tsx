@@ -84,9 +84,9 @@ export function Contact() {
             <span className="h-0.5 w-7 bg-brand-green" />
             <Bi en="Contact" th="ติดต่อเรา" />
           </span>
-          <h2 className="text-3xl font-semibold text-navy-900 md:text-4xl">
+          <h1 className="text-3xl font-semibold text-navy-900 md:text-4xl">
             <Bi en="Talk to an engineer" th="ปรึกษาวิศวกรของเรา" />
-          </h2>
+          </h1>
           <p className="mx-auto mt-3 max-w-2xl text-slate-600">
             <Bi
               en="Tell us about your building or project. We'll respond within one business day — and site surveys are always free."
