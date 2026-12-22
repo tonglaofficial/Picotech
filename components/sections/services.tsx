@@ -106,7 +106,7 @@ const accentClasses = {
 /** Services page: the systems we cover, as a dark two-column grid, closing with a full-service pill row. */
 export function WhatWeDo() {
   return (
-    <section className="bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 py-20">
+    <section className="bg-gradient-to-b from-navy-950 via-navy-900 to-navy-800 pb-20 pt-14">
       <div className="mx-auto max-w-5xl px-6">
         <Reveal className="text-center">
           <h2 className="text-3xl font-semibold text-white md:text-4xl">

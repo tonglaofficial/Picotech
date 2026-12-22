@@ -3,7 +3,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { Bi } from "@/components/language"
-import { PageHero } from "@/components/page-hero"
+import { PageTitle } from "@/components/page-title"
 import { Reveal } from "@/components/reveal"
 import { WhatWeDo } from "@/components/sections/services"
 import { ArrowRight } from "lucide-react"
@@ -11,15 +11,13 @@ import { ArrowRight } from "lucide-react"
 export function ServiceWorkflows() {
   return (
     <main>
-      <PageHero
-        image="/page-services.jpg"
+      <PageTitle
         title={{ en: "Complete fire protection, from design to lifetime care", th: "ระบบป้องกันอัคคีภัยครบวงจร ตั้งแต่ออกแบบจนถึงดูแลตลอดอายุการใช้งาน" }}
         body={{
           en: "Design, supply, installation, inspection, upgrades and maintenance — one engineering team responsible for every system we deliver.",
           th: "ออกแบบ จัดหา ติดตั้ง ตรวจสอบ ปรับปรุง และบำรุงรักษา — ทีมวิศวกรรมทีมเดียวรับผิดชอบทุกระบบที่เราส่งมอบ",
         }}
-        ctaLabel={{ en: "Contact us", th: "ติดต่อ" }}
-        ctaHref="/contact"
+        tone="dark"
       />
 
       <WhatWeDo />

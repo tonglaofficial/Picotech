@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { PageHero } from "@/components/page-hero"
+import { PageTitle } from "@/components/page-title"
 import { Contact } from "@/components/sections/contact"
 
 export const metadata: Metadata = {
@@ -11,15 +11,12 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <main>
-      <PageHero
-        image="/page-contact.jpg"
+      <PageTitle
         title={{ en: "Talk to an engineer", th: "ปรึกษาวิศวกรของเรา" }}
         body={{
           en: "Tell us about your building or project. We'll respond within one business day — and site surveys are always free.",
           th: "เล่าให้เราฟังเกี่ยวกับอาคารหรือโครงการของคุณ เราจะตอบกลับภายใน 1 วันทำการ และการสำรวจหน้างานฟรีเสมอ",
         }}
-        ctaLabel={{ en: "Request a Free Site Survey", th: "ขอสำรวจหน้างานฟรี" }}
-        ctaHref="#enquiry"
       />
       <Contact />
     </main>

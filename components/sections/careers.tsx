@@ -1,7 +1,7 @@
 "use client"
 
 import { Bi, L, useLang } from "@/components/language"
-import { PageHero } from "@/components/page-hero"
+import { PageTitle } from "@/components/page-title"
 import { Reveal } from "@/components/reveal"
 import { getJobs, getSiteInfo } from "@/lib/content"
 import { MapPin, Clock, GraduationCap, Mail, Check } from "lucide-react"
@@ -16,19 +16,17 @@ export function Careers() {
 
   return (
     <main>
-      <PageHero
-        image="/page-careers.jpg"
+      <PageTitle
         title={{ en: "Build systems that protect lives", th: "มาสร้างระบบที่ปกป้องชีวิตผู้คนด้วยกัน" }}
         body={{
           en: "Fire protection is engineering with real stakes. Join a team where your work matters every day it's in service.",
           th: "งานป้องกันอัคคีภัยคืองานวิศวกรรมที่เดิมพันด้วยชีวิตจริง มาร่วมทีมที่ผลงานของคุณมีความหมายทุกวันที่ระบบทำงาน",
         }}
-        ctaLabel={{ en: "See open positions", th: "ดูตำแหน่งงานที่เปิดรับ" }}
-        ctaHref="#positions"
+        className="max-w-5xl"
       />
       <div className="mx-auto max-w-5xl px-6 pb-24">
         {/* Open positions */}
-        <div id="positions" className="scroll-mt-16 space-y-6 pt-20">
+        <div id="positions" className="scroll-mt-16 space-y-6 pt-12">
           <Reveal>
             <h2 className="text-2xl font-semibold text-navy-900">
               <Bi en="Open positions" th="ตำแหน่งงานที่เปิดรับ" />

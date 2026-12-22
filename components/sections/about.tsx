@@ -40,7 +40,7 @@ const values = [
 export function About() {
   const { companyFacts, isoCertificates, milestones, mission } = getCompanyProfile()
   return (
-    <section id="about" className="bg-white py-24">
+    <section id="about" className="pb-24 pt-12">
       <div className="mx-auto max-w-6xl px-6">
         <div className="grid items-start gap-14 md:grid-cols-2">
           <Reveal>

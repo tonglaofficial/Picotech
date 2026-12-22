@@ -77,7 +77,7 @@ export function Contact() {
     }`
 
   return (
-    <section id="contact" className="py-20">
+    <section id="contact" className="pb-20 pt-12">
       <div className="mx-auto max-w-6xl px-6">
         <div className="grid items-start gap-10 lg:grid-cols-[1fr_1.2fr]">
           {/* Contact info */}
