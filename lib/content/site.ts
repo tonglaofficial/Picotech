@@ -96,11 +96,11 @@ export const heroSlides: HeroSlide[] = [
 /** Photos that take turns in the Home hero frame. Crop to 1.618:1 (980×606 or larger). */
 export const heroPhotos: HeroPhoto[] = [
   {
-    src: "/hero-photo-1.jpg",
-    alt: { en: "Pico team at the office", th: "ทีมงานพิโคในสำนักงาน" },
+    src: "/hero-photo-panel-board.jpg",
+    alt: { en: "Pico technicians holding a control panel board", th: "ช่างพิโคสองคนกำลังตรวจแผงวงจรในตู้ควบคุม" },
   },
   {
-    src: "/hero-photo-2.jpg",
-    alt: { en: "Pico team sorting conduit on site", th: "ทีมงานพิโคจัดเตรียมท่อที่หน้างาน" },
+    src: "/hero-photo-cabinet-clean.jpg",
+    alt: { en: "Pico technician blowing dust out of a red equipment cabinet", th: "ช่างพิโคเป่าฝุ่นทำความสะอาดตู้อุปกรณ์สีแดง" },
   },
 ]
