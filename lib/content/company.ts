@@ -56,7 +56,7 @@ export const milestones: Milestone[] = [
  */
 export const clientSectors: ClientSector[] = [
   {
-    photo: { src: "/work-industrial.jpg", work: { en: "Fire suppression work", th: "งานระบบดับเพลิง" } },
+    photo: "/sector-industrial.jpg",
     name: { en: "Industrial", th: "อุตสาหกรรมและโรงงาน" },
     clients: 7,
     systems: [
@@ -67,7 +67,7 @@ export const clientSectors: ClientSector[] = [
     projects: [],
   },
   {
-    photo: { src: "/work-energy.jpg", work: { en: "Fire alarm work", th: "งานระบบแจ้งเหตุเพลิงไหม้" } },
+    photo: "/sector-energy.jpg",
     name: { en: "Energy and utilities", th: "พลังงานและสาธารณูปโภค" },
     clients: 7,
     systems: [
@@ -135,7 +135,7 @@ export const clientSectors: ClientSector[] = [
     ],
   },
   {
-    photo: { src: "/work-hospital.jpg", work: { en: "Fire alarm work", th: "งานระบบแจ้งเหตุเพลิงไหม้" } },
+    photo: "/sector-hospital.jpg",
     name: { en: "Hospitals", th: "โรงพยาบาล" },
     clients: 2,
     systems: [
@@ -144,7 +144,7 @@ export const clientSectors: ClientSector[] = [
     projects: [],
   },
   {
-    photo: { src: "/work-education.jpg", work: { en: "CCTV work", th: "งานระบบ CCTV" } },
+    photo: "/sector-education.jpg",
     name: { en: "Education", th: "สถานศึกษา" },
     clients: 3,
     systems: [
@@ -172,7 +172,7 @@ export const clientSectors: ClientSector[] = [
     ],
   },
   {
-    photo: { src: "/work-transport.jpg", work: { en: "Fire alarm work", th: "งานระบบแจ้งเหตุเพลิงไหม้" } },
+    photo: "/sector-transport.jpg",
     name: { en: "Transport and telecom", th: "ขนส่งและโทรคมนาคม" },
     clients: 3,
     systems: [
@@ -192,7 +192,7 @@ export const clientSectors: ClientSector[] = [
     ],
   },
   {
-    photo: { src: "/work-bank.jpg", work: { en: "Fire alarm work", th: "งานระบบแจ้งเหตุเพลิงไหม้" } },
+    photo: "/sector-bank.jpg",
     name: { en: "Banks", th: "ธนาคาร" },
     clients: 3,
     systems: [
@@ -203,7 +203,7 @@ export const clientSectors: ClientSector[] = [
     projects: [],
   },
   {
-    photo: { src: "/work-commercial.jpg", work: { en: "Fire suppression work", th: "งานระบบดับเพลิง" } },
+    photo: "/sector-commercial.jpg",
     name: { en: "Commercial and retail", th: "อาคารพาณิชย์และค้าปลีก" },
     clients: 3,
     systems: [
@@ -213,7 +213,7 @@ export const clientSectors: ClientSector[] = [
     projects: [],
   },
   {
-    photo: { src: "/work-government.jpg", work: { en: "Public address work", th: "งานระบบเสียงประกาศ" } },
+    photo: "/sector-government.jpg",
     name: { en: "Local government", th: "หน่วยงานท้องถิ่น" },
     clients: 1,
     systems: [

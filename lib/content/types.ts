@@ -56,10 +56,10 @@ export type DocumentedProject = { year: Localized; work: Localized; count?: Loca
 
 export type ClientSector = {
   /**
-   * Real work photo, chosen by the system shown, not taken at a named client.
-   * Blur signs, labels and staff numbers before adding one.
+   * Licensed stock photo that shows the type of business, not a client site.
+   * No readable names, signs or logos.
    */
-  photo: { src: string; work: Localized }
+  photo: string
   name: Localized
   /** Number of client organisations. Never publish client names or site locations. */
   clients: number

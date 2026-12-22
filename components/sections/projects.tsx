@@ -36,8 +36,8 @@ export function Projects() {
             />
             <span className="block">
               <Bi
-                en="Photos show the type of work, not a client site."
-                th="ภาพแสดงประเภทงาน ไม่ได้ระบุสถานที่ของลูกค้า"
+                en="Photos illustrate the type of business, not a client site."
+                th="ภาพประกอบประเภทธุรกิจ ไม่ใช่สถานที่ของลูกค้า"
               />
             </span>
           </p>
@@ -46,18 +46,15 @@ export function Projects() {
           <div className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             {clientSectors.map((s) => (
               <div key={s.name.en}>
-                <figure className="relative aspect-[1.618] overflow-hidden rounded-lg bg-navy-900">
+                <div className="relative aspect-[1.618] overflow-hidden rounded-lg bg-navy-900">
                   <Image
-                    src={s.photo.src}
+                    src={s.photo}
                     alt=""
                     fill
                     sizes="(min-width: 1024px) 260px, (min-width: 640px) 50vw, 100vw"
                     className="object-cover"
                   />
-                  <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-900/85 to-transparent px-3 pb-2 pt-8 text-xs text-white">
-                    <L text={s.photo.work} />
-                  </figcaption>
-                </figure>
+                </div>
                 <h3 className="pt-4 font-heading text-lg font-semibold text-navy-900">
                   <L text={s.name} />
                 </h3>
