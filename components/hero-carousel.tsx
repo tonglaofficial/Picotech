@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import Link from "next/link"
+import { HeroBlend } from "@/components/hero-blend"
 import { HeroPhotos } from "@/components/hero-photos"
 import { Bi, L, useLang } from "@/components/language"
 import { getHeroSlides, getSiteInfo } from "@/lib/content"
@@ -88,35 +89,70 @@ export function HeroCarousel() {
       aria-label={t("Highlights", "ไฮไลต์")}
       className="relative min-h-[112svh] overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800"
     >
+      {/* The action keeps to its own side: left of the text on wide screens, a block
+          above it on phones. Only a soft copy of the clip runs on behind the copy. */}
+      <div aria-hidden="true" className="pointer-events-none md:opacity-60">
+        <HeroBlend activeSrc={activeSrc} />
+        <div className="hero-footage">
+          {videos.map((v) => {
+            const active = v.src === activeSrc
+            return (
+              <video
+                key={v.src}
+                data-src={v.src}
+                muted
+                loop
+                playsInline
+                preload={active ? "auto" : "metadata"}
+                poster={v.poster ?? undefined}
+                className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
+                  active ? "opacity-100" : "opacity-0"
+                }`}
+              >
+                <source src={v.src} />
+              </video>
+            )
+          })}
+        </div>
+      </div>
+
+      {/* readability gradients: behind the text side + bottom-up */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 from-navy-950/90 via-navy-950/30 to-transparent max-md:hidden md:bg-gradient-to-l"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-navy-950/95 to-transparent max-md:via-navy-950/60 max-md:via-70%"
+      />
+
+      {/* liquid glass (not on phones, where the clip has its own block) — lighter than the card's blur, adds background
+          depth and smooths over compression/loop seams in the footage */}
+      <div
+        aria-hidden="true"
+        className="liquid-glass pointer-events-none absolute inset-0 max-md:hidden md:backdrop-blur-[6px]"
+      />
+
+      {/* central ellipse glow — teal/dark-green, gaussian-blurred; not on phones, where it would tint the clip */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 900 320"
+        className="pointer-events-none absolute right-0 top-6 w-[900px] max-w-none max-md:hidden"
+      >
+        <defs>
+          <filter id="hero-glow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="25" />
+          </filter>
+        </defs>
+        <ellipse cx="450" cy="150" rx="360" ry="85" fill="#2DD4BF" opacity="0.22" filter="url(#hero-glow)" />
+        <ellipse cx="450" cy="165" rx="250" ry="60" fill="#15803D" opacity="0.25" filter="url(#hero-glow)" />
+      </svg>
+
       {/* blueprint grid */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-40 [background-image:linear-gradient(rgba(255,255,255,.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.05)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(800px_500px_at_50%_40%,#000_30%,transparent_75%)]"
       />
-
-      {/* Footage keeps to its own side: left of the text on wide screens, a block
-          above it on phones. It never runs behind the copy. */}
-      <div aria-hidden="true" className="hero-footage pointer-events-none">
-        {videos.map((v) => {
-          const active = v.src === activeSrc
-          return (
-            <video
-              key={v.src}
-              data-src={v.src}
-              muted
-              loop
-              playsInline
-              preload={active ? "auto" : "metadata"}
-              poster={v.poster ?? undefined}
-              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
-                active ? "opacity-90" : "opacity-0"
-              }`}
-            >
-              <source src={v.src} />
-            </video>
-          )
-        })}
-      </div>
 
       {/* Golden section: the company block fills the top 61.8% of the 112svh hero,
           the headline starts on that line. The photo shrinks on short screens so
