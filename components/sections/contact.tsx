@@ -108,7 +108,7 @@ export function Contact() {
               className="mt-8 h-64 w-full rounded-2xl border-0 shadow-md"
               title={t(
                 "Map — Pico Technology World Co., Ltd., Soi Ramkhamhaeng 152, Saphan Sung, Bangkok",
-                "แผนที่ — บจก. พิโค เทคโนโลยี เวิลด์ ซอยรามคำแหง 152 สะพานสูง กรุงเทพฯ"
+                "แผนที่ — บริษัท พิโคเทคโนโลยีเวิลด์ จำกัด ซอยรามคำแหง 152 สะพานสูง กรุงเทพฯ"
               )}
               src="https://www.google.com/maps?q=7%2F106%20%E0%B8%8B%E0%B8%AD%E0%B8%A2%E0%B8%A3%E0%B8%B2%E0%B8%A1%E0%B8%84%E0%B8%B3%E0%B9%81%E0%B8%AB%E0%B8%87%20152%20%E0%B9%81%E0%B8%82%E0%B8%A7%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A9%E0%B8%8E%E0%B8%A3%E0%B9%8C%E0%B8%9E%E0%B8%B1%E0%B8%92%E0%B8%99%E0%B8%B2%20%E0%B9%80%E0%B8%82%E0%B8%95%E0%B8%AA%E0%B8%B0%E0%B8%9E%E0%B8%B2%E0%B8%99%E0%B8%AA%E0%B8%B9%E0%B8%87%20%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%9E%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%99%E0%B8%84%E0%B8%A3%2010240&output=embed"
               loading="lazy"
