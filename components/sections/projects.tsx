@@ -1,8 +1,8 @@
 "use client"
 
+import Image from "next/image"
 import { Bi, L } from "@/components/language"
 import { Reveal } from "@/components/reveal"
-import { SectorGraphic } from "@/components/sector-graphic"
 import { ShieldCheck } from "lucide-react"
 import { getCompanyProfile } from "@/lib/content"
 
@@ -34,14 +34,31 @@ export function Projects() {
               en={`${total} client organisations. Counts are clients per system; one client may use several.`}
               th={`ลูกค้า ${total} องค์กร ตัวเลขคือจำนวนองค์กรในแต่ละระบบ โดยหนึ่งองค์กรอาจมีหลายระบบ`}
             />
+            <span className="block">
+              <Bi
+                en="Photos show the type of work, not a client site."
+                th="ภาพแสดงประเภทงาน ไม่ได้ระบุสถานที่ของลูกค้า"
+              />
+            </span>
           </p>
         </Reveal>
         <Reveal>
           <div className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             {clientSectors.map((s) => (
               <div key={s.name.en}>
-                <SectorGraphic kind={s.kind} className="block h-24 w-auto lg:h-auto lg:w-full" />
-                <h3 className="border-t-2 border-brand-blue pt-4 font-heading text-lg font-semibold text-navy-900">
+                <figure className="relative aspect-[1.618] overflow-hidden rounded-lg bg-navy-900">
+                  <Image
+                    src={s.photo.src}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 260px, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover"
+                  />
+                  <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-900/85 to-transparent px-3 pb-2 pt-8 text-xs text-white">
+                    <L text={s.photo.work} />
+                  </figcaption>
+                </figure>
+                <h3 className="pt-4 font-heading text-lg font-semibold text-navy-900">
                   <L text={s.name} />
                 </h3>
                 <p className="mt-2 text-slate-600">

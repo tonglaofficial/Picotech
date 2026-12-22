@@ -54,19 +54,12 @@ export type Milestone = { year: Localized; title: Localized; body: Localized }
 
 export type DocumentedProject = { year: Localized; work: Localized; count?: Localized }
 
-export type SectorKind =
-  | "industrial"
-  | "energy"
-  | "hospital"
-  | "education"
-  | "transport"
-  | "bank"
-  | "commercial"
-  | "government"
-
 export type ClientSector = {
-  /** Picks the drawing in components/sector-graphic.tsx. */
-  kind: SectorKind
+  /**
+   * Real work photo, chosen by the system shown, not taken at a named client.
+   * Blur signs, labels and staff numbers before adding one.
+   */
+  photo: { src: string; work: Localized }
   name: Localized
   /** Number of client organisations. Never publish client names or site locations. */
   clients: number
