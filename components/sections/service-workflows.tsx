@@ -4,7 +4,7 @@ import Link from "next/link"
 import { Bi } from "@/components/language"
 import { Reveal } from "@/components/reveal"
 import { WhatWeDo } from "@/components/sections/services"
-import { ArrowRight, Handshake } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 
 export function ServiceWorkflows() {
   return (
@@ -27,17 +27,6 @@ export function ServiceWorkflows() {
               th="ออกแบบ จัดหา ติดตั้ง ตรวจสอบ ปรับปรุง และบำรุงรักษา — ทีมวิศวกรรมทีมเดียวรับผิดชอบทุกระบบที่เราส่งมอบ"
             />
           </p>
-        </Reveal>
-
-        {/* quick jump */}
-        <Reveal className="mt-10 flex flex-wrap justify-center gap-3">
-          <Link
-            href="/products"
-            className="inline-flex items-center gap-2 rounded-full border border-brand-green-deep/40 bg-brand-green-deep/5 px-5 py-2.5 font-heading text-sm font-semibold text-brand-green-deep shadow-sm transition-all hover:-translate-y-0.5 hover:border-brand-green-deep"
-          >
-            <Handshake size={16} strokeWidth={2} />
-            <Bi en="Partner & Product" th="พันธมิตรและสินค้า" />
-          </Link>
         </Reveal>
       </div>
 

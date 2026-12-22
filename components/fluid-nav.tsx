@@ -9,7 +9,6 @@ import {
   X,
   House,
   Flame,
-  Package,
   Building2,
   Briefcase,
   Mail,
@@ -18,7 +17,6 @@ import {
 const pages = [
   { href: "/", en: "Home", th: "หน้าแรก", icon: House },
   { href: "/services", en: "Our Services", th: "บริการของเรา", icon: Flame },
-  { href: "/products", en: "Partner & Product", th: "พันธมิตรและสินค้า", icon: Package },
   { href: "/company", en: "Company", th: "บริษัทของเรา", icon: Building2 },
   { href: "/careers", en: "Careers", th: "ร่วมงานกับเรา", icon: Briefcase },
   { href: "/contact", en: "Contact", th: "ติดต่อเรา", icon: Mail },

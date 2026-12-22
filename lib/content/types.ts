@@ -13,24 +13,6 @@ export type Localized = {
   th: string
 }
 
-export type ProductLine = {
-  name: Localized
-  description: Localized
-}
-
-export type Partner = {
-  slug: string
-  /** Brand name as written by the brand itself — not localized. */
-  name: string
-  category: Localized
-  tagline: Localized
-  /** How Pico works with this brand — the "connection" story. */
-  history: Localized
-  productLines: ProductLine[]
-  /** Path under /public or full URL. null = logo not provided yet. */
-  logo: string | null
-}
-
 export type WorkflowStep = {
   title: Localized
   description: Localized

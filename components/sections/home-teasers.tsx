@@ -3,8 +3,7 @@
 import Link from "next/link"
 import { Bi, L } from "@/components/language"
 import { Reveal } from "@/components/reveal"
-import { PartnerNetwork } from "@/components/sections/partners"
-import { getJobs, getPartners } from "@/lib/content"
+import { getJobs } from "@/lib/content"
 import {
   ArrowRight,
   MapPin,
@@ -31,38 +30,6 @@ function SectionLink({ href, en, th }: { href: string; en: string; th: string })
       <Bi en={en} th={th} />
       <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
     </Link>
-  )
-}
-
-/** Home teaser: partner-brand network diagram. */
-export function PartnersTeaser() {
-  const partners = getPartners()
-  return (
-    <section className="border-y border-slate-200 bg-white py-24">
-      <div className="mx-auto max-w-6xl px-6 text-center">
-        <Reveal>
-          <Eyebrow en="Products & partner brands" th="สินค้าและแบรนด์พันธมิตร" />
-          <h2 className="text-3xl font-semibold text-navy-900 md:text-4xl">
-            <Bi
-              en="One network, one point of responsibility"
-              th="หนึ่งเครือข่าย หนึ่งผู้รับผิดชอบทั้งระบบ"
-            />
-          </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-slate-600">
-            <Bi
-              en="World-class equipment brands, designed-in, installed and maintained by Pico at the centre."
-              th="แบรนด์อุปกรณ์ระดับโลก ออกแบบ ติดตั้ง และดูแลโดยพิโคที่อยู่ตรงกลางของเครือข่าย"
-            />
-          </p>
-        </Reveal>
-        <Reveal delay={100} className="mt-10">
-          <PartnerNetwork partners={partners} />
-        </Reveal>
-        <Reveal delay={160}>
-          <SectionLink href="/products" en="Explore partner brands" th="ดูแบรนด์พันธมิตรทั้งหมด" />
-        </Reveal>
-      </div>
-    </section>
   )
 }
 

@@ -74,20 +74,6 @@ export const heroSlides: HeroSlide[] = [
     video: { src: "/hero-panel-work.mp4", poster: null },
   },
   {
-    eyebrow: { en: "Trusted partner brands", th: "แบรนด์พันธมิตรที่ไว้วางใจ" },
-    title: {
-      en: "World-class equipment, supported by the team that installs it",
-      th: "อุปกรณ์ระดับโลก พร้อมทีมติดตั้งที่ดูแลต่อเนื่อง",
-    },
-    body: {
-      en: "We partner with leading fire safety brands — every product we supply is installed and serviced by our own technicians.",
-      th: "เราร่วมงานกับแบรนด์ความปลอดภัยอัคคีภัยชั้นนำ ทุกอุปกรณ์ที่จัดหาให้ ติดตั้งและดูแลโดยช่างเทคนิคของเราเอง",
-    },
-    ctaLabel: { en: "Explore partner brands", th: "ดูแบรนด์พันธมิตร" },
-    ctaHref: "/products",
-    video: { src: "/hero-equipment.mp4", poster: null },
-  },
-  {
     eyebrow: { en: "25 years of trust", th: "25 ปีแห่งความไว้วางใจ" },
     title: {
       en: "From a small engineering team to 500+ projects nationwide",

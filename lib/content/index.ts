@@ -5,20 +5,11 @@
  * lands (plan Phase 5), only the function bodies here change from static
  * imports to fetches.
  */
-import { partners } from "./partners"
 import { workflows } from "./workflows"
 import { jobs } from "./jobs"
 import { heroSlides, siteInfo, stats } from "./site"
 
 export type * from "./types"
-
-export function getPartners() {
-  return partners
-}
-
-export function getPartner(slug: string) {
-  return partners.find((p) => p.slug === slug) ?? null
-}
 
 export function getWorkflows() {
   return workflows
