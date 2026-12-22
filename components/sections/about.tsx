@@ -85,10 +85,7 @@ export function About() {
               <span className="h-0.5 w-7 bg-brand-green" />
               <Bi en="About us" th="เกี่ยวกับเรา" />
             </span>
-            <h1 className="text-3xl font-semibold text-navy-900 md:text-4xl">
-              <Bi en="Engineering trust since 2000" th="วิศวกรรมที่ไว้วางใจได้ ตั้งแต่ปี 2543" />
-            </h1>
-            <p className="mt-5 text-slate-600">
+            <p className="mt-2 text-slate-600">
               <Bi
                 en="Founded in Bangkok in 2000, Pico Technology World began as a small team of engineers who believed that fire protection in Thailand deserved the same engineering rigour applied to any other critical building system."
                 th="ก่อตั้งขึ้นในกรุงเทพฯ เมื่อปี 2543 พิโคเทคโนโลยีเวิลด์เริ่มต้นจากทีมวิศวกรกลุ่มเล็ก ๆ ที่เชื่อว่างานป้องกันอัคคีภัยในประเทศไทยสมควรได้รับความเข้มงวดทางวิศวกรรมเทียบเท่าระบบสำคัญอื่น ๆ ของอาคาร"

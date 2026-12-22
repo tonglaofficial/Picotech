@@ -1,7 +1,6 @@
 import { IntroOverlay } from "@/components/intro-overlay"
 import { HeroCarousel } from "@/components/hero-carousel"
 import { Stats } from "@/components/sections/hero"
-import { CompanyProfile } from "@/components/sections/company-profile"
 import {
   CompanyTeaser,
   CareersTeaser,
@@ -17,7 +16,6 @@ export default function HomePage() {
     <main>
       <IntroOverlay />
       <HeroCarousel />
-      <CompanyProfile />
       <Stats />
       <CompanyTeaser />
       <CareersTeaser />

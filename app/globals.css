@@ -246,3 +246,22 @@ html { scroll-behavior: smooth; }
   .intro-ring, .intro-dash { animation: none; }
   .intro-dash { stroke-dashoffset: 0; }
 }
+
+/* Hero copy column. On wide screens its left edge sits on the golden section
+   (61.8% across); below that it is a centred (phone) or right-aligned (tablet) column. */
+.golden-column {
+  width: min(490px, 100% - 3rem);
+  margin-inline: auto;
+}
+@media (min-width: 768px) {
+  .golden-column {
+    margin-right: 2rem;
+  }
+}
+@media (min-width: 1280px) {
+  .golden-column {
+    width: min(490px, 38.2% - 2.5rem);
+    margin-left: 61.8%;
+    margin-right: 0;
+  }
+}

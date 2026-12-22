@@ -7,7 +7,7 @@
  */
 import { workflows } from "./workflows"
 import { jobs } from "./jobs"
-import { heroSlides, siteInfo, stats } from "./site"
+import { heroPhotos, heroSlides, siteInfo, stats } from "./site"
 
 export type * from "./types"
 
@@ -29,4 +29,8 @@ export function getStats() {
 
 export function getHeroSlides() {
   return heroSlides
+}
+
+export function getHeroPhotos() {
+  return heroPhotos
 }

@@ -16,8 +16,8 @@ const pages = [
 
 /**
  * Fixed top bar: logo, horizontal page links, language toggle. The current page
- * is marked by text opacity alone. Transparent over the Home hero, solid
- * everywhere else. On phones the links take their own row under the logo.
+ * is marked by text opacity alone. Transparent over each page's photo hero,
+ * solid once scrolled. On phones the links take their own row under the logo.
  */
 export function SiteHeader() {
   const { t } = useLang()
@@ -31,7 +31,7 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
-  const overHero = pathname === "/" && !scrolled
+  const overHero = pages.some((p) => p.href === pathname) && !scrolled
 
   return (
     <header

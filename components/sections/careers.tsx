@@ -1,6 +1,7 @@
 "use client"
 
 import { Bi, L, useLang } from "@/components/language"
+import { PageHero } from "@/components/page-hero"
 import { Reveal } from "@/components/reveal"
 import { getJobs, getSiteInfo } from "@/lib/content"
 import { MapPin, Clock, GraduationCap, Mail, Check } from "lucide-react"
@@ -14,26 +15,20 @@ export function Careers() {
     `mailto:${site.hrEmail}?subject=${encodeURIComponent(`Application — ${jobTitle}`)}`
 
   return (
-    <main className="pt-28">
+    <main>
+      <PageHero
+        image="/page-careers.jpg"
+        title={{ en: "Build systems that protect lives", th: "มาสร้างระบบที่ปกป้องชีวิตผู้คนด้วยกัน" }}
+        body={{
+          en: "Fire protection is engineering with real stakes. Join a team where your work matters every day it's in service.",
+          th: "งานป้องกันอัคคีภัยคืองานวิศวกรรมที่เดิมพันด้วยชีวิตจริง มาร่วมทีมที่ผลงานของคุณมีความหมายทุกวันที่ระบบทำงาน",
+        }}
+        ctaLabel={{ en: "See open positions", th: "ดูตำแหน่งงานที่เปิดรับ" }}
+        ctaHref="#positions"
+      />
       <div className="mx-auto max-w-5xl px-6 pb-24">
-        <Reveal className="text-center">
-          <span className="mb-3 inline-flex items-center gap-2 font-heading text-xs font-semibold uppercase tracking-[0.14em] text-navy-800">
-            <span className="h-0.5 w-7 bg-brand-green-deep" />
-            <Bi en="Careers" th="ร่วมงานกับเรา" />
-          </span>
-          <h1 className="text-3xl font-semibold text-navy-900 md:text-5xl">
-            <Bi en="Build systems that protect lives" th="มาสร้างระบบที่ปกป้องชีวิตผู้คนด้วยกัน" />
-          </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-slate-600">
-            <Bi
-              en="Fire protection is engineering with real stakes. Join a team where your work matters every day it's in service."
-              th="งานป้องกันอัคคีภัยคืองานวิศวกรรมที่เดิมพันด้วยชีวิตจริง มาร่วมทีมที่ผลงานของคุณมีความหมายทุกวันที่ระบบทำงาน"
-            />
-          </p>
-        </Reveal>
-
         {/* Open positions */}
-        <div className="mt-14 space-y-6">
+        <div id="positions" className="scroll-mt-16 space-y-6 pt-20">
           <Reveal>
             <h2 className="text-2xl font-semibold text-navy-900">
               <Bi en="Open positions" th="ตำแหน่งงานที่เปิดรับ" />

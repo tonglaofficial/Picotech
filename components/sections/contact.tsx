@@ -77,25 +77,9 @@ export function Contact() {
     }`
 
   return (
-    <section id="contact" className="py-24">
+    <section id="contact" className="py-20">
       <div className="mx-auto max-w-6xl px-6">
-        <Reveal className="text-center">
-          <span className="mb-3 inline-flex items-center gap-2 font-heading text-xs font-semibold uppercase tracking-[0.14em] text-brand-blue">
-            <span className="h-0.5 w-7 bg-brand-green" />
-            <Bi en="Contact" th="ติดต่อเรา" />
-          </span>
-          <h1 className="text-3xl font-semibold text-navy-900 md:text-4xl">
-            <Bi en="Talk to an engineer" th="ปรึกษาวิศวกรของเรา" />
-          </h1>
-          <p className="mx-auto mt-3 max-w-2xl text-slate-600">
-            <Bi
-              en="Tell us about your building or project. We'll respond within one business day — and site surveys are always free."
-              th="เล่าให้เราฟังเกี่ยวกับอาคารหรือโครงการของคุณ เราจะตอบกลับภายใน 1 วันทำการ และการสำรวจหน้างานฟรีเสมอ"
-            />
-          </p>
-        </Reveal>
-
-        <div className="mt-12 grid items-start gap-10 lg:grid-cols-[1fr_1.2fr]">
+        <div className="grid items-start gap-10 lg:grid-cols-[1fr_1.2fr]">
           {/* Contact info */}
           <Reveal>
             <ul className="space-y-6">
@@ -135,9 +119,10 @@ export function Contact() {
           {/* Form */}
           <Reveal delay={120}>
             <form
+              id="enquiry"
               onSubmit={handleSubmit}
               noValidate
-              className="rounded-2xl border border-slate-200 bg-white p-8 shadow-md"
+              className="scroll-mt-28 rounded-2xl border border-slate-200 bg-white p-8 shadow-md"
             >
               <h3 className="text-xl font-semibold text-navy-900">
                 <Bi

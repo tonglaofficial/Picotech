@@ -42,13 +42,17 @@ export type Stat = {
 }
 
 export type HeroSlide = {
-  eyebrow: Localized
   title: Localized
   body: Localized
   ctaLabel: Localized
   ctaHref: string
   /** Background footage for this slide; falls back to SiteInfo.heroVideo when omitted. */
   video?: LoopVideo | null
+}
+
+export type HeroPhoto = {
+  src: string
+  alt: Localized
 }
 
 export type SocialLink = {

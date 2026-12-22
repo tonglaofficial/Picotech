@@ -1,4 +1,4 @@
-import type { HeroSlide, SiteInfo, Stat } from "./types"
+import type { HeroPhoto, HeroSlide, SiteInfo, Stat } from "./types"
 
 // TODO(real-data): replace placeholder phone, address details, HR email and
 // social links with confirmed company information before launch.
@@ -46,7 +46,6 @@ export const stats: Stat[] = [
 
 export const heroSlides: HeroSlide[] = [
   {
-    eyebrow: { en: "Fire protection engineering", th: "วิศวกรรมระบบป้องกันอัคคีภัย" },
     title: {
       en: "Engineering that protects lives, assets and business continuity",
       th: "วิศวกรรมที่ปกป้องชีวิต ทรัพย์สิน และความต่อเนื่องของธุรกิจ",
@@ -55,12 +54,11 @@ export const heroSlides: HeroSlide[] = [
       en: "Design, installation and maintenance of complete fire alarm and suppression systems — engineered to NFPA standards and Thai fire safety law since 2000.",
       th: "ออกแบบ ติดตั้ง และบำรุงรักษาระบบแจ้งเหตุเพลิงไหม้และระบบดับเพลิงครบวงจร ตามมาตรฐาน NFPA และกฎหมายไทย ตั้งแต่ปี 2543",
     },
-    ctaLabel: { en: "Request a Free Site Survey", th: "ขอสำรวจหน้างานฟรี" },
+    ctaLabel: { en: "Contact us", th: "ติดต่อ" },
     ctaHref: "/contact",
     video: { src: "/hero-detector-install.mp4", poster: null },
   },
   {
-    eyebrow: { en: "How we work", th: "ขั้นตอนการทำงานของเรา" },
     title: {
       en: "A disciplined process, from first survey to final certificate",
       th: "กระบวนการที่เป็นระบบ ตั้งแต่สำรวจครั้งแรกจนถึงใบรับรองฉบับสุดท้าย",
@@ -74,7 +72,6 @@ export const heroSlides: HeroSlide[] = [
     video: { src: "/hero-panel-work.mp4", poster: null },
   },
   {
-    eyebrow: { en: "25 years of trust", th: "25 ปีแห่งความไว้วางใจ" },
     title: {
       en: "From a small engineering team to 500+ projects nationwide",
       th: "จากทีมวิศวกรกลุ่มเล็ก สู่กว่า 500 โครงการทั่วประเทศ",
@@ -88,7 +85,6 @@ export const heroSlides: HeroSlide[] = [
     video: { src: "/hero-testing.mp4", poster: null },
   },
   {
-    eyebrow: { en: "Join our team", th: "ร่วมงานกับเรา" },
     title: {
       en: "Build systems that protect lives — every day, on every site",
       th: "มาสร้างระบบที่ปกป้องชีวิตผู้คน ทุกวัน ในทุกหน้างาน",
@@ -100,5 +96,17 @@ export const heroSlides: HeroSlide[] = [
     ctaLabel: { en: "See open positions", th: "ดูตำแหน่งงานที่เปิดรับ" },
     ctaHref: "/careers",
     video: { src: "/hero-scaffolding-team.mp4", poster: null },
+  },
+]
+
+/** Photos that take turns in the Home hero frame. Crop to 1.618:1 (980×606 or larger). */
+export const heroPhotos: HeroPhoto[] = [
+  {
+    src: "/hero-photo-1.jpg",
+    alt: { en: "Pico team at the office", th: "ทีมงานพิโคในสำนักงาน" },
+  },
+  {
+    src: "/hero-photo-2.jpg",
+    alt: { en: "Pico team sorting conduit on site", th: "ทีมงานพิโคจัดเตรียมท่อที่หน้างาน" },
   },
 ]

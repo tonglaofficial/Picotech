@@ -2,37 +2,26 @@
 
 import Link from "next/link"
 import { Bi } from "@/components/language"
+import { PageHero } from "@/components/page-hero"
 import { Reveal } from "@/components/reveal"
 import { WhatWeDo } from "@/components/sections/services"
 import { ArrowRight } from "lucide-react"
 
 export function ServiceWorkflows() {
   return (
-    <main className="pt-28">
-      <div className="mx-auto max-w-6xl px-6">
-        <Reveal className="text-center">
-          <span className="mb-3 inline-flex items-center gap-2 font-heading text-xs font-semibold uppercase tracking-[0.14em] text-navy-800">
-            <span className="h-0.5 w-7 bg-brand-green-deep" />
-            <Bi en="Our Services" th="บริการของเรา" />
-          </span>
-          <h1 className="text-3xl font-semibold text-navy-900 md:text-5xl">
-            <Bi
-              en="Complete fire protection, from design to lifetime care"
-              th="ระบบป้องกันอัคคีภัยครบวงจร ตั้งแต่ออกแบบจนถึงดูแลตลอดอายุการใช้งาน"
-            />
-          </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-slate-600">
-            <Bi
-              en="Design, supply, installation, inspection, upgrades and maintenance — one engineering team responsible for every system we deliver."
-              th="ออกแบบ จัดหา ติดตั้ง ตรวจสอบ ปรับปรุง และบำรุงรักษา — ทีมวิศวกรรมทีมเดียวรับผิดชอบทุกระบบที่เราส่งมอบ"
-            />
-          </p>
-        </Reveal>
-      </div>
+    <main>
+      <PageHero
+        image="/page-services.jpg"
+        title={{ en: "Complete fire protection, from design to lifetime care", th: "ระบบป้องกันอัคคีภัยครบวงจร ตั้งแต่ออกแบบจนถึงดูแลตลอดอายุการใช้งาน" }}
+        body={{
+          en: "Design, supply, installation, inspection, upgrades and maintenance — one engineering team responsible for every system we deliver.",
+          th: "ออกแบบ จัดหา ติดตั้ง ตรวจสอบ ปรับปรุง และบำรุงรักษา — ทีมวิศวกรรมทีมเดียวรับผิดชอบทุกระบบที่เราส่งมอบ",
+        }}
+        ctaLabel={{ en: "Contact us", th: "ติดต่อ" }}
+        ctaHref="/contact"
+      />
 
-      <div className="mt-16">
-        <WhatWeDo />
-      </div>
+      <WhatWeDo />
 
       <div className="mx-auto mt-16 max-w-6xl px-6 pb-24">
         <Reveal className="rounded-2xl bg-gradient-to-br from-navy-900 to-navy-800 p-10 text-center">

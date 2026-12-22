@@ -2,11 +2,10 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import Link from "next/link"
+import { HeroPhotos } from "@/components/hero-photos"
 import { Bi, L, useLang } from "@/components/language"
-import { getHeroSlides, getSiteInfo, getStats } from "@/lib/content"
-import { ArrowRight, Award, Building2, ChevronDown, ChevronLeft, ChevronRight, ShieldCheck } from "lucide-react"
-
-const statIcons = [Award, Building2, ShieldCheck] as const
+import { getHeroSlides, getSiteInfo } from "@/lib/content"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 
 const INTERVAL_MS = 9000
 
@@ -30,10 +29,7 @@ function moveTo(total: number, state: CarouselState, target: number): CarouselSt
 export function HeroCarousel() {
   const { t, tl } = useLang()
   const slides = getHeroSlides()
-  const { heroVideo } = getSiteInfo()
-  // Three headline stats for the card's proof row — years, projects, emergency coverage.
-  const allStats = getStats()
-  const cardStats = [allStats[0], allStats[1], allStats[3]]
+  const { heroVideo, companyName } = getSiteInfo()
   const [{ index, prevIndex, direction }, setCarousel] = useState<CarouselState>({
     index: 0,
     prevIndex: 0,
@@ -90,7 +86,7 @@ export function HeroCarousel() {
       ref={sectionRef}
       aria-roledescription="carousel"
       aria-label={t("Highlights", "ไฮไลต์")}
-      className="relative flex min-h-[112svh] flex-col justify-center overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800"
+      className="relative min-h-[112svh] overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800"
     >
       {videos.length > 0 && (
         <>
@@ -155,9 +151,24 @@ export function HeroCarousel() {
         className="pointer-events-none absolute inset-0 opacity-40 [background-image:linear-gradient(rgba(255,255,255,.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.05)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(800px_500px_at_50%_40%,#000_30%,transparent_75%)]"
       />
 
-      <div className="relative w-full px-6 py-24 md:px-8">
-        {/* content sits directly on the background liquid-glass layer — no front frame */}
-        <div className="mx-auto grid max-w-2xl grid-cols-1 px-7 py-10 text-center md:mr-0 md:px-0 md:py-12 md:text-right">
+      {/* Golden section: the company block fills the top 61.8% of the 112svh hero,
+          the headline starts on that line. The photo shrinks on short screens so
+          the button stays in reach. */}
+      <div className="golden-column relative pb-12 pt-32 text-center md:min-h-[69.2svh] md:pt-28 md:[@media(max-height:820px)]:min-h-0 md:[@media(max-height:820px)]:pb-6 md:[@media(max-height:820px)]:pt-24">
+        <HeroPhotos className="mx-auto w-full md:h-[clamp(120px,100svh-597px,303px)] md:w-auto md:max-w-full" />
+        <p className="mt-5 font-heading text-lg font-semibold text-white md:text-[1.375rem]">
+          <L text={companyName} />
+        </p>
+        <p className="mt-2 text-balance text-base text-slate-300">
+          <Bi
+            en="Founded in Bangkok in 2000, Pico Technology World began as a small team of engineers who believed that fire protection in Thailand deserved the same engineering rigour applied to any other critical building system."
+            th="ก่อตั้งขึ้นในกรุงเทพฯ เมื่อปี 2543 พิโคเทคโนโลยีเวิลด์เริ่มต้นจากทีมวิศวกรกลุ่มเล็ก ๆ ที่เชื่อว่างานป้องกันอัคคีภัยในประเทศไทยสมควรได้รับความเข้มงวดทางวิศวกรรมเทียบเท่าระบบสำคัญอื่น ๆ ของอาคาร"
+          />
+        </p>
+      </div>
+
+      <div className="golden-column relative pb-16">
+        <div className="grid grid-cols-1 text-center xl:-mx-7">
           {slides.map((s, i) => {
             const isActive = i === index
             const isLeaving = !isActive && i === prevIndex
@@ -171,62 +182,34 @@ export function HeroCarousel() {
               <div
                 key={s.ctaHref}
                 aria-hidden={!isActive}
+                inert={!isActive}
                 style={{ transform: `translate3d(${offsetX}px, 0, 0) scale(${isActive ? 1 : 0.97})` }}
                 className={`min-w-0 [grid-area:1/1] transition-[opacity,transform] duration-[550ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   isActive ? "opacity-100" : "pointer-events-none opacity-0"
                 }`}
               >
-                <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-sm font-semibold text-slate-200">
-                  <span className="h-2 w-2 animate-pulse rounded-full bg-brand-green" />
-                  <L text={s.eyebrow} />
-                </p>
-                <Title className="text-balance text-[1.625rem] font-bold leading-tight text-white md:text-4xl">
+                <Title className="text-balance text-[1.625rem] font-bold leading-tight text-white md:text-4xl md:[@media(max-height:820px)]:text-[1.875rem]">
                   {tl(s.title)}
                 </Title>
-                <p className="mx-auto mt-4 max-w-lg text-base md:mr-0 text-slate-300 md:text-lg">
+                <p className="mx-auto mt-3 max-w-[501px] text-balance text-base text-slate-300 md:text-lg">
                   <L text={s.body} />
                 </p>
 
-                {/* proof row — years, projects, emergency coverage */}
-                <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 md:justify-end gap-y-1.5 text-sm text-slate-300">
-                  {cardStats.map((stat, si) => {
-                    const Icon = statIcons[si]
-                    return (
-                      <span key={stat.label.en} className="inline-flex items-center gap-1.5">
-                        {si > 0 && <span aria-hidden="true" className="text-slate-500">·</span>}
-                        <Icon size={15} strokeWidth={2} className="text-brand-sky" />
-                        <span className="font-heading font-semibold text-white">
-                          {stat.to}
-                          {stat.suffix}
-                        </span>
-                        <L text={stat.label} />
-                      </span>
-                    )
-                  })}
-                </div>
-
-                <div className="mt-7">
+                <div className="mt-8 md:mt-6 md:[@media(max-height:820px)]:mt-5">
                   <Link
                     href={s.ctaHref}
-                    className="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-full bg-brand-green-deep px-7 py-3 font-heading font-semibold text-white shadow-lg transition-all hover:bg-brand-green-dark active:scale-95"
+                    className="inline-flex min-h-12 min-w-[214px] cursor-pointer items-center justify-center rounded-full bg-brand-green-deep px-7 py-3 font-heading font-semibold text-white shadow-lg transition-all hover:bg-brand-green-dark active:scale-95"
                   >
                     <L text={s.ctaLabel} />
-                    <ArrowRight size={18} strokeWidth={2} />
                   </Link>
                 </div>
-                <p className="mt-3 text-xs text-slate-400">
-                  <Bi
-                    en="No cost to enquire · we respond within one business day"
-                    th="ไม่มีค่าใช้จ่าย · ทีมงานติดต่อกลับภายใน 1 วันทำการ"
-                  />
-                </p>
               </div>
             )
           })}
         </div>
 
         {/* controls */}
-        <div className="relative mt-10 flex items-center justify-center gap-6 md:justify-end">
+        <div className="relative mt-8 flex items-center justify-center gap-6">
           <button
             type="button"
             aria-label={t("Previous slide", "สไลด์ก่อนหน้า")}
@@ -258,14 +241,6 @@ export function HeroCarousel() {
           >
             <ChevronRight size={20} />
           </button>
-        </div>
-
-        {/* scroll cue */}
-        <div className="mt-10 flex flex-col items-center gap-1 text-slate-400 md:items-end">
-          <ChevronDown size={18} className="animate-bounce" />
-          <span className="text-xs">
-            <Bi en="Scroll for more" th="เลื่อนดูเพิ่มเติม" />
-          </span>
         </div>
       </div>
     </section>
