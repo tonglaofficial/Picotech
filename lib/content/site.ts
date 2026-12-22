@@ -15,8 +15,8 @@ export const siteInfo: SiteInfo = {
     en: "02-728-1021-2, 02-372-0198",
     th: "02-728-1021-2, 02-372-0198",
   },
-  email: "info@picotechnologyworld.co.th",
-  hrEmail: "hr@picotechnologyworld.co.th", // TODO(real-data): confirm HR inbox
+  email: "Praphin@picotech.co.th",
+  hrEmail: "Praphin@picotech.co.th", // TODO(real-data): confirm HR inbox
   hours: {
     en: "Monday–Friday, 8:30–17:30 · Emergency response 24/7",
     th: "จันทร์–ศุกร์ 8:30–17:30 · บริการฉุกเฉินตลอด 24 ชั่วโมง",
