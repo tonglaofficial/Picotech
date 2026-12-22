@@ -2,8 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { ViewTransition } from "react";
 import { Lexend, Source_Sans_3, Noto_Sans_Thai, Kanit } from "next/font/google";
 import { LanguageProvider } from "@/components/language";
-import { TopChrome } from "@/components/top-chrome";
-import { FluidNav } from "@/components/fluid-nav";
+import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ScrollProgress } from "@/components/reveal";
 import "./globals.css";
@@ -63,8 +62,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-cream text-slate-900">
         <LanguageProvider>
           <ScrollProgress />
-          <TopChrome />
-          <FluidNav />
+          <SiteHeader />
           <ViewTransition>
             <div className="flex-1">{children}</div>
           </ViewTransition>

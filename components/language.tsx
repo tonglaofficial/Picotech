@@ -53,7 +53,7 @@ export function L({ text }: { text: { en: string; th: string } }) {
   return <>{lang === "th" ? text.th : text.en}</>
 }
 
-/** EN/ไทย pill toggle — positioned by TopChrome (top bar, beside the fluid nav). */
+/** EN/ไทย pill toggle — sits at the right end of SiteHeader. */
 export function LangToggle() {
   const { lang, setLang } = useLang()
   return (

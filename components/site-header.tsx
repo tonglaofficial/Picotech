@@ -1,0 +1,73 @@
+"use client"
+
+import { useEffect, useState } from "react"
+import Image from "next/image"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+import { LangToggle, useLang } from "@/components/language"
+
+const pages = [
+  { href: "/", en: "Home", th: "หน้าแรก" },
+  { href: "/services", en: "Our Services", th: "บริการของเรา" },
+  { href: "/company", en: "Company", th: "บริษัทของเรา" },
+  { href: "/careers", en: "Careers", th: "ร่วมงานกับเรา" },
+  { href: "/contact", en: "Contact", th: "ติดต่อเรา" },
+]
+
+/**
+ * Fixed top bar: logo, horizontal page links, language toggle. The current page
+ * is marked by text opacity alone. Transparent over the Home hero, solid
+ * everywhere else. On phones the links take their own row under the logo.
+ */
+export function SiteHeader() {
+  const { t } = useLang()
+  const pathname = usePathname()
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
+
+  const overHero = pathname === "/" && !scrolled
+
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+        overHero ? "bg-gradient-to-b from-navy-950/70 to-transparent text-white" : "bg-cream/95 text-navy-900 shadow-sm backdrop-blur"
+      }`}
+    >
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between px-4 md:h-20 md:flex-nowrap md:gap-4 lg:gap-8 md:px-6">
+        <Link href="/" aria-label={t("Pico Technology World — home", "พิโคเทคโนโลยีเวิลด์ — หน้าแรก")}>
+          <Image src="/logo.png" alt="" width={72} height={72} priority className="h-14 w-14 md:h-[72px] md:w-[72px]" />
+        </Link>
+        <nav
+          aria-label={t("Site navigation", "เมนูหลัก")}
+          className="order-last -mx-4 w-[calc(100%+2rem)] overflow-x-auto md:order-none md:mx-0 md:ml-auto md:w-auto"
+        >
+          <ul className="mx-auto flex w-max px-2 md:px-0 lg:gap-4">
+            {pages.map(({ href, en, th }) => {
+              const active = pathname === href
+              return (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    aria-current={active ? "page" : undefined}
+                    className={`flex min-h-11 items-center whitespace-nowrap px-1.5 font-heading text-[13px] max-[379px]:px-1 max-[379px]:text-xs font-semibold transition-opacity duration-200 hover:opacity-100 focus-visible:opacity-100 md:px-2 md:text-[15px] ${
+                      active ? "opacity-100" : "opacity-65"
+                    }`}
+                  >
+                    {t(en, th)}
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+        </nav>
+        <LangToggle />
+      </div>
+    </header>
+  )
+}
