@@ -6,12 +6,14 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { LangToggle, useLang } from "@/components/language"
 
-const pages = [
+/** Phones use the short labels so all six links fit on one row. */
+const pages: { href: string; en: string; th: string; shortEn?: string; shortTh?: string }[] = [
   { href: "/", en: "Home", th: "หน้าแรก" },
-  { href: "/services", en: "Our Services", th: "บริการของเรา" },
-  { href: "/company", en: "Company", th: "บริษัทของเรา" },
-  { href: "/careers", en: "Careers", th: "ร่วมงานกับเรา" },
-  { href: "/contact", en: "Contact", th: "ติดต่อเรา" },
+  { href: "/services", en: "Our Services", th: "บริการของเรา", shortEn: "Services", shortTh: "บริการ" },
+  { href: "/company", en: "Company", th: "บริษัทของเรา", shortTh: "บริษัท" },
+  { href: "/qhse", en: "QHSE", th: "QHSE" },
+  { href: "/careers", en: "Careers", th: "ร่วมงานกับเรา", shortTh: "ร่วมงาน" },
+  { href: "/contact", en: "Contact", th: "ติดต่อเรา", shortTh: "ติดต่อ" },
 ]
 
 /**
@@ -48,18 +50,19 @@ export function SiteHeader() {
           className="order-last -mx-4 w-[calc(100%+2rem)] overflow-x-auto md:order-none md:mx-0 md:ml-auto md:w-auto"
         >
           <ul className="mx-auto flex w-max px-2 md:px-0 lg:gap-4">
-            {pages.map(({ href, en, th }) => {
+            {pages.map(({ href, en, th, shortEn, shortTh }) => {
               const active = pathname === href
               return (
                 <li key={href}>
                   <Link
                     href={href}
                     aria-current={active ? "page" : undefined}
-                    className={`flex min-h-11 items-center whitespace-nowrap px-1.5 font-heading text-[13px] max-[379px]:px-1 max-[379px]:text-xs font-semibold transition-opacity duration-200 hover:opacity-100 focus-visible:opacity-100 md:px-2 md:text-[15px] ${
+                    className={`flex min-h-11 items-center whitespace-nowrap px-1.5 font-heading text-[13px] max-[379px]:px-0.5 max-[379px]:text-xs font-semibold transition-opacity duration-200 hover:opacity-100 focus-visible:opacity-100 md:px-2 md:text-[15px] ${
                       active ? "opacity-100" : "opacity-65"
                     }`}
                   >
-                    {t(en, th)}
+                    <span className="md:hidden">{t(shortEn ?? en, shortTh ?? th)}</span>
+                    <span className="max-md:hidden">{t(en, th)}</span>
                   </Link>
                 </li>
               )

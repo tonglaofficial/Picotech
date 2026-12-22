@@ -181,12 +181,14 @@ export const isoCertificates: IsoCertificate[] = [
     standard: "ISO 9001:2015",
     title: { en: "Quality management system", th: "ระบบบริหารคุณภาพ" },
     number: "20011567",
+    image: "/iso-9001.jpg",
     validity: { en: "15 May 2024 – 14 May 2027", th: "15 พฤษภาคม 2567 – 14 พฤษภาคม 2570" },
   },
   {
     standard: "ISO 14001:2015",
     title: { en: "Environmental management system", th: "ระบบบริหารสิ่งแวดล้อม" },
     number: "20011567",
+    image: "/iso-14001.jpg",
     validity: { en: "16 May 2024 – 15 May 2027", th: "16 พฤษภาคม 2567 – 15 พฤษภาคม 2570" },
   },
 ]
@@ -200,3 +202,8 @@ export const companyFacts: CompanyFact[] = [
   { label: { en: "Registration no.", th: "ทะเบียนนิติบุคคลเลขที่" }, value: { en: "0105543002431", th: "0105543002431" } },
   { label: { en: "Registered capital", th: "ทุนจดทะเบียน" }, value: { en: "THB 10,000,000", th: "10,000,000 บาท" } },
 ]
+
+export const isoScope = {
+  en: "Installation for electrical systems, security equipment engineering systems and services, including fire alarm, CCTV, public communication and solar cell power systems",
+  th: "งานติดตั้งระบบไฟฟ้า งานระบบวิศวกรรมอุปกรณ์รักษาความปลอดภัยและงานบริการ รวมถึงระบบแจ้งเหตุเพลิงไหม้ ระบบ CCTV ระบบสื่อสารสาธารณะ และระบบไฟฟ้าโซลาร์เซลล์",
+}

@@ -60,6 +60,8 @@ export type IsoCertificate = {
   standard: string
   title: Localized
   number: string
+  /** Scan of the certificate under /public. */
+  image: string
   validity: Localized
 }
 

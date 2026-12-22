@@ -10,6 +10,7 @@ import { jobs } from "./jobs"
 import {
   companyFacts,
   isoCertificates,
+  isoScope,
   milestones,
   mission,
   referenceGroups,
@@ -45,5 +46,5 @@ export function getHeroPhotos() {
 
 /** Facts taken from the Company Profile. */
 export function getCompanyProfile() {
-  return { companyFacts, isoCertificates, milestones, mission, referenceGroups, referenceProjects }
+  return { companyFacts, isoCertificates, isoScope, milestones, mission, referenceGroups, referenceProjects }
 }

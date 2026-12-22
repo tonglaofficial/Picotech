@@ -38,7 +38,7 @@ const values = [
 ]
 
 export function About() {
-  const { companyFacts, isoCertificates, milestones, mission } = getCompanyProfile()
+  const { companyFacts, milestones, mission } = getCompanyProfile()
   return (
     <section id="about" className="pb-24 pt-12">
       <div className="mx-auto max-w-6xl px-6">
@@ -115,34 +115,6 @@ export function About() {
             </Reveal>
           ))}
         </div>
-
-        {/* Certificates */}
-        <Reveal className="mt-20">
-          <h2 className="text-center text-3xl font-semibold text-navy-900">
-            <Bi en="Quality and environmental management" th="คุณภาพและสิ่งแวดล้อม" />
-          </h2>
-          <p className="mt-3 text-center text-slate-600">
-            <Bi en="Certified by GSCS International Ltd." th="ได้รับการรับรองจาก GSCS International Ltd." />
-          </p>
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {isoCertificates.map((c) => (
-              <div key={c.standard} className="rounded-2xl border border-slate-200 bg-cream p-7">
-                <h3 className="font-heading text-2xl font-bold text-navy-900">{c.standard}</h3>
-                <p className="mt-1 text-slate-600">
-                  <L text={c.title} />
-                </p>
-                <p className="mt-4 text-sm text-slate-600">
-                  <Bi en="Certificate no. " th="เลขทะเบียน " />
-                  {c.number}
-                </p>
-                <p className="mt-1 text-sm text-slate-600">
-                  <Bi en="Valid " th="มีผล " />
-                  <L text={c.validity} />
-                </p>
-              </div>
-            ))}
-          </div>
-        </Reveal>
       </div>
     </section>
   )

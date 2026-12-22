@@ -8,6 +8,7 @@ import { getSiteInfo } from "@/lib/content"
 const footerLinks = [
   { href: "/services", en: "Our Services", th: "บริการของเรา" },
   { href: "/company", en: "Company", th: "บริษัทของเรา" },
+  { href: "/qhse", en: "QHSE", th: "QHSE" },
   { href: "/careers", en: "Careers", th: "ร่วมงานกับเรา" },
   { href: "/contact", en: "Contact", th: "ติดต่อเรา" },
 ]
