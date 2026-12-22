@@ -18,26 +18,26 @@ export const milestones: Milestone[] = [
   },
   {
     year: { en: "2015", th: "2558" },
-    title: { en: "CCTV for PTT NGV stations", th: "CCTV สถานีก๊าซธรรมชาติหลัก NGV ของ ปตท." },
+    title: { en: "CCTV at 15 natural gas stations", th: "CCTV สถานีก๊าซธรรมชาติ 15 แห่ง" },
     body: {
-      en: "Supplied and installed CCTV at 15 PTT NGV mother stations, and CCTV with access control for PTT ICT Solutions.",
-      th: "จัดซื้อพร้อมติดตั้ง CCTV ส่วนขยายเพิ่มเติม 15 สถานี และติดตั้ง CCTV กับ Access Control ให้ PTT ICT Solutions",
+      en: "Supplied and installed CCTV at 15 natural gas stations, and CCTV with access control for an energy-sector client.",
+      th: "จัดซื้อพร้อมติดตั้ง CCTV ส่วนขยาย 15 สถานี และติดตั้ง CCTV กับ Access Control ให้ลูกค้ากลุ่มพลังงาน",
     },
   },
   {
     year: { en: "2019–2020", th: "2562–2563" },
-    title: { en: "Fire alarm upgrades at OR depots", th: "ปรับปรุงระบบแจ้งเหตุเพลิงไหม้คลังของ OR" },
+    title: { en: "Fire alarm upgrades at 4 fuel depots", th: "ปรับปรุงระบบแจ้งเหตุเพลิงไหม้คลังน้ำมัน 4 แห่ง" },
     body: {
-      en: "Khon Kaen, Surat Thani, Lam Luk Ka and Saraburi depots, with fire suppression upgraded at Saraburi.",
-      th: "คลังขอนแก่น สุราษฎร์ธานี ลำลูกกา และสระบุรี โดยที่สระบุรีปรับปรุงระบบดับเพลิงด้วย",
+      en: "Fire alarm upgraded at 4 oil and petroleum depots, with fire suppression upgraded at one of them.",
+      th: "คลังน้ำมันและคลังปิโตรเลียมรวม 4 แห่ง โดย 1 แห่งปรับปรุงระบบดับเพลิงด้วย",
     },
   },
   {
     year: { en: "2021–2022", th: "2564–2565" },
-    title: { en: "VISTEC and KVIS", th: "VISTEC และ KVIS" },
+    title: { en: "Systems for 2 education clients", th: "งานระบบสถานศึกษา 2 แห่ง" },
     body: {
-      en: "Network and CCTV for VISTEC; CCTV, access control and barrier gate maintenance for KVIS.",
-      th: "ระบบ Network และ CCTV ให้ VISTEC และบำรุงรักษา CCTV, Access Control และ Barrier Gate ให้ KVIS",
+      en: "Network and CCTV for one; CCTV, access control and barrier gate maintenance for the other.",
+      th: "ติดตั้งระบบ Network และ CCTV 1 แห่ง และบำรุงรักษา CCTV, Access Control และ Barrier Gate 1 แห่ง",
     },
   },
   {
@@ -50,159 +50,166 @@ export const milestones: Milestone[] = [
   },
 ]
 
-/** Clients and documented projects grouped by type of business (grouping is ours, not in the profile). */
+/**
+ * Client work by type of business. Client names and site locations are left out on
+ * purpose (company decision); publish types and counts only.
+ */
 export const clientSectors: ClientSector[] = [
   {
     name: { en: "Industrial", th: "อุตสาหกรรมและโรงงาน" },
-    clients: [
-      { name: { en: "Mitsubishi Motors (Thailand)", th: "Mitsubishi Motors (Thailand)" }, work: { en: "CCTV", th: "CCTV" } },
-      { name: { en: "Nissan Powertrain (Thailand)", th: "Nissan Powertrain (Thailand)" }, work: { en: "CCTV", th: "CCTV" } },
-      { name: { en: "Bridgestone NCR", th: "Bridgestone NCR" }, work: { en: "Fire suppression", th: "ดับเพลิงอัตโนมัติ" } },
-      { name: { en: "Apollo Factory", th: "Apollo Factory" }, work: { en: "Fire suppression", th: "ดับเพลิงอัตโนมัติ" } },
-      { name: { en: "Thai Swedish Assembly", th: "Thai Swedish Assembly" }, work: { en: "Public address and access control", th: "เสียงประกาศและควบคุมการเข้า-ออก" } },
-      { name: { en: "Johnson Controls World Services (Thailand)", th: "Johnson Controls World Services (Thailand)" }, work: { en: "CCTV", th: "CCTV" } },
-      { name: { en: "Italthai Engineering", th: "อิตัลไทยเอ็นจิเนียริ่ง" }, work: { en: "CCTV", th: "CCTV" } },
+    clients: 7,
+    systems: [
+      { name: { en: "CCTV", th: "CCTV" }, clients: 4 },
+      { name: { en: "Fire suppression", th: "ดับเพลิงอัตโนมัติ" }, clients: 2 },
+      { name: { en: "Public address and access control", th: "เสียงประกาศและควบคุมการเข้า-ออก" }, clients: 1 },
     ],
     projects: [],
   },
   {
     name: { en: "Energy and utilities", th: "พลังงานและสาธารณูปโภค" },
-    clients: [
-      { name: { en: "PTT Si Racha, Khao Bo Ya and Wang Noi", th: "ปตท. ศรีราชา เขาบ่อยา และวังน้อย" }, work: { en: "Fire alarm", th: "แจ้งเหตุเพลิงไหม้" } },
-      { name: { en: "PTT NGV mother stations", th: "ปตท. สถานีก๊าซธรรมชาติหลัก NGV" }, work: { en: "CCTV", th: "CCTV" } },
-      { name: { en: "PTT Oil and Retail Business (OR)", th: "ปตท. น้ำมันและการค้าปลีก (OR)" }, work: { en: "Fire alarm and fire suppression", th: "แจ้งเหตุเพลิงไหม้และดับเพลิง" } },
-      { name: { en: "PTT Digital Solutions and PTT ICT Solutions", th: "PTT Digital Solutions และ PTT ICT Solutions" }, work: { en: "CCTV and access control", th: "CCTV และ Access Control" } },
-      { name: { en: "The Shell Company of Thailand", th: "The Shell Company of Thailand" }, work: { en: "CCTV", th: "CCTV" } },
-      { name: { en: "Electricity Generating Authority of Thailand", th: "การไฟฟ้าฝ่ายผลิตแห่งประเทศไทย" }, work: { en: "Fire alarm", th: "แจ้งเหตุเพลิงไหม้" } },
-      { name: { en: "Metropolitan Electricity Authority", th: "การไฟฟ้านครหลวง" }, work: { en: "Fire alarm", th: "แจ้งเหตุเพลิงไหม้" } },
-      { name: { en: "Provincial Electricity Authority", th: "การไฟฟ้าส่วนภูมิภาค" }, work: { en: "Fire alarm", th: "แจ้งเหตุเพลิงไหม้" } },
+    clients: 7,
+    systems: [
+      { name: { en: "Fire alarm", th: "แจ้งเหตุเพลิงไหม้" }, clients: 5 },
+      { name: { en: "CCTV", th: "CCTV" }, clients: 3 },
+      { name: { en: "Fire suppression", th: "ดับเพลิงอัตโนมัติ" }, clients: 1 },
+      { name: { en: "Access control", th: "ควบคุมการเข้า-ออก" }, clients: 1 },
     ],
     projects: [
       {
         year: { en: "5-year contract", th: "สัญญา 5 ปี" },
-        client: { en: "PTT Digital Solutions", th: "PTT Digital Solutions" },
         work: {
-          en: "CCTV installation and maintenance at 8 oil depots and aviation refuelling stations",
-          th: "ติดตั้งและบำรุงรักษาระบบโทรทัศน์วงจรปิด คลังน้ำมันและสถานีเติมน้ำมันอากาศยาน 8 คลัง",
+          en: "CCTV installation and maintenance at oil depots and aviation refuelling stations",
+          th: "ติดตั้งและบำรุงรักษาระบบ CCTV คลังน้ำมันและสถานีเติมน้ำมันอากาศยาน",
         },
+        count: { en: "8 sites", th: "8 แห่ง" },
       },
       {
         year: { en: "2020", th: "2563" },
-        client: { en: "PTT Oil and Retail Business (OR)", th: "ปตท. น้ำมันและการค้าปลีก (OR)" },
         work: {
-          en: "Fire alarm and fire suppression upgrade, Saraburi oil depot",
-          th: "ปรับปรุงระบบแจ้งเหตุเพลิงไหม้และระบบดับเพลิง คลังน้ำมันสระบุรี",
+          en: "Fire alarm and fire suppression upgrade at an oil depot",
+          th: "ปรับปรุงระบบแจ้งเหตุเพลิงไหม้และระบบดับเพลิง คลังน้ำมัน",
         },
+        count: { en: "1 site", th: "1 แห่ง" },
       },
       {
         year: { en: "2020", th: "2563" },
-        client: { en: "PTT", th: "ปตท." },
         work: {
-          en: "CCTV maintenance at 15 NGV mother stations",
-          th: "บำรุงรักษาระบบ CCTV ในสถานีก๊าซธรรมชาติหลัก NGV 15 สถานี",
+          en: "CCTV maintenance at natural gas stations",
+          th: "บำรุงรักษาระบบ CCTV สถานีก๊าซธรรมชาติ",
         },
+        count: { en: "15 sites", th: "15 แห่ง" },
       },
       {
         year: { en: "2019", th: "2562" },
-        client: { en: "PTT Oil and Retail Business (OR)", th: "ปตท. น้ำมันและการค้าปลีก (OR)" },
         work: {
-          en: "Fire alarm upgrade, Lam Luk Ka oil depot",
-          th: "ปรับปรุงระบบแจ้งเหตุเพลิงไหม้ คลังน้ำมันลำลูกกา",
+          en: "Fire alarm upgrade at an oil depot",
+          th: "ปรับปรุงระบบแจ้งเหตุเพลิงไหม้ คลังน้ำมัน",
         },
+        count: { en: "1 site", th: "1 แห่ง" },
       },
       {
         year: { en: "2019", th: "2562" },
-        client: { en: "PTT Oil and Retail Business (OR)", th: "ปตท. น้ำมันและการค้าปลีก (OR)" },
         work: {
-          en: "Fire alarm upgrade and installation, Khon Kaen and Surat Thani petroleum depots",
-          th: "ปรับปรุงและติดตั้งระบบแจ้งเหตุเพลิงไหม้ คลังปิโตรเลียมขอนแก่น และคลังปิโตรเลียมสุราษฎร์ธานี",
+          en: "Fire alarm upgrade and installation at petroleum depots",
+          th: "ปรับปรุงและติดตั้งระบบแจ้งเหตุเพลิงไหม้ คลังปิโตรเลียม",
         },
+        count: { en: "2 sites", th: "2 แห่ง" },
       },
       {
         year: { en: "2015", th: "2558" },
-        client: { en: "PTT", th: "ปตท." },
         work: {
-          en: "CCTV supply and installation at 15 NGV mother stations (expansion)",
-          th: "จัดซื้อพร้อมติดตั้งระบบ CCTV ในสถานีก๊าซธรรมชาติหลัก NGV ส่วนขยายเพิ่มเติม 15 สถานี",
+          en: "CCTV supply and installation at natural gas stations (expansion)",
+          th: "จัดซื้อพร้อมติดตั้งระบบ CCTV สถานีก๊าซธรรมชาติ (ส่วนขยาย)",
         },
+        count: { en: "15 sites", th: "15 แห่ง" },
       },
       {
         year: { en: "2015", th: "2558" },
-        client: { en: "PTT ICT Solutions", th: "PTT ICT Solutions" },
-        work: { en: "CCTV and access control installation", th: "ติดตั้งระบบ CCTV และ Access Control" },
+        work: {
+          en: "CCTV and access control installation",
+          th: "ติดตั้งระบบ CCTV และ Access Control",
+        },
       },
     ],
   },
   {
     name: { en: "Hospitals", th: "โรงพยาบาล" },
-    clients: [
-      { name: { en: "Bumrungrad International Hospital", th: "โรงพยาบาลบำรุงราษฎร์ อินเตอร์เนชั่นแนล" }, work: { en: "Fire alarm", th: "แจ้งเหตุเพลิงไหม้" } },
-      { name: { en: "Srinagarind Hospital", th: "โรงพยาบาลศรีนครินทร์" }, work: { en: "Fire alarm", th: "แจ้งเหตุเพลิงไหม้" } },
+    clients: 2,
+    systems: [
+      { name: { en: "Fire alarm", th: "แจ้งเหตุเพลิงไหม้" }, clients: 2 },
     ],
     projects: [],
   },
   {
     name: { en: "Education", th: "สถานศึกษา" },
-    clients: [
-      { name: { en: "VISTEC and KVIS", th: "VISTEC และ KVIS" }, work: { en: "CCTV, network, public address and access control", th: "CCTV, Network, เสียงประกาศ และควบคุมการเข้า-ออก" } },
-      { name: { en: "Srinakharinwirot University (Ongkharak)", th: "มหาวิทยาลัยศรีนครินทรวิโรฒ (องครักษ์)" }, work: { en: "Public address and access control", th: "เสียงประกาศและควบคุมการเข้า-ออก" } },
+    clients: 3,
+    systems: [
+      { name: { en: "Public address and access control", th: "เสียงประกาศและควบคุมการเข้า-ออก" }, clients: 3 },
+      { name: { en: "CCTV", th: "CCTV" }, clients: 2 },
+      { name: { en: "Network", th: "Network" }, clients: 1 },
     ],
     projects: [
       {
         year: { en: "2022", th: "2565" },
-        client: { en: "Kamnoetvidya Science Academy (KVIS)", th: "โรงเรียนกำเนิดวิทย์ (KVIS)" },
         work: {
           en: "CCTV, access control and barrier gate maintenance",
-          th: "บำรุงรักษาอุปกรณ์ระบบ CCTV ระบบ Access Control และระบบ Barrier Gate ประจำปีการศึกษา 2565",
+          th: "บำรุงรักษาระบบ CCTV, Access Control และ Barrier Gate",
         },
+        count: { en: "1 site", th: "1 แห่ง" },
       },
       {
         year: { en: "2021", th: "2564" },
-        client: { en: "Vidyasirimedhi Institute (VISTEC)", th: "สถาบันวิทยสิริเมธี (VISTEC)" },
         work: {
-          en: "Network and CCTV installation and maintenance, Faculty Center building (T4)",
-          th: "ติดตั้งและบำรุงรักษาระบบ Network และ CCTV อาคาร Faculty Center (T4)",
+          en: "Network and CCTV installation and maintenance in an academic building",
+          th: "ติดตั้งและบำรุงรักษาระบบ Network และ CCTV อาคารสถานศึกษา",
         },
+        count: { en: "1 building", th: "1 อาคาร" },
       },
     ],
   },
   {
     name: { en: "Transport and telecom", th: "ขนส่งและโทรคมนาคม" },
-    clients: [
-      { name: { en: "BTS SkyTrain, 11 stations", th: "รถไฟฟ้าบีทีเอส 11 สถานี" }, work: { en: "Fire alarm", th: "แจ้งเหตุเพลิงไหม้" } },
-      { name: { en: "Advanced Info Service", th: "Advanced Info Service" }, work: { en: "Fire suppression", th: "ดับเพลิงอัตโนมัติ" } },
-      { name: { en: "CAT Telecom", th: "กสท โทรคมนาคม (CAT)" }, work: { en: "CCTV", th: "CCTV" } },
+    clients: 3,
+    systems: [
+      { name: { en: "Fire alarm", th: "แจ้งเหตุเพลิงไหม้" }, clients: 1 },
+      { name: { en: "Fire suppression", th: "ดับเพลิงอัตโนมัติ" }, clients: 1 },
+      { name: { en: "CCTV", th: "CCTV" }, clients: 1 },
     ],
     projects: [
       {
         year: { en: "2019", th: "2562" },
-        client: { en: "CAT Telecom", th: "กสท โทรคมนาคม (CAT)" },
-        work: { en: "CCTV expansion, 1 system", th: "Expansion CCTV 1 ระบบ" },
+        work: {
+          en: "CCTV expansion for a telecom operator",
+          th: "ขยายระบบ CCTV ให้ผู้ให้บริการโทรคมนาคม",
+        },
+        count: { en: "1 system", th: "1 ระบบ" },
       },
     ],
   },
   {
     name: { en: "Banks", th: "ธนาคาร" },
-    clients: [
-      { name: { en: "Bank of Thailand (Khon Kaen)", th: "ธนาคารแห่งประเทศไทย (ขอนแก่น)" }, work: { en: "Fire alarm", th: "แจ้งเหตุเพลิงไหม้" } },
-      { name: { en: "Krungsri Ayutthaya Bank", th: "Krungsri Ayutthaya Bank" }, work: { en: "Fire suppression", th: "ดับเพลิงอัตโนมัติ" } },
-      { name: { en: "United Overseas Bank (Thai)", th: "United Overseas Bank (Thai)" }, work: { en: "Public address and access control", th: "เสียงประกาศและควบคุมการเข้า-ออก" } },
+    clients: 3,
+    systems: [
+      { name: { en: "Fire alarm", th: "แจ้งเหตุเพลิงไหม้" }, clients: 1 },
+      { name: { en: "Fire suppression", th: "ดับเพลิงอัตโนมัติ" }, clients: 1 },
+      { name: { en: "Public address and access control", th: "เสียงประกาศและควบคุมการเข้า-ออก" }, clients: 1 },
     ],
     projects: [],
   },
   {
     name: { en: "Commercial and retail", th: "อาคารพาณิชย์และค้าปลีก" },
-    clients: [
-      { name: { en: "Interlink Tower", th: "Interlink Tower" }, work: { en: "Fire suppression", th: "ดับเพลิงอัตโนมัติ" } },
-      { name: { en: "Century The Movie Plaza 2", th: "Century The Movie Plaza 2" }, work: { en: "Fire suppression", th: "ดับเพลิงอัตโนมัติ" } },
-      { name: { en: "C.P. Retailing and Marketing", th: "C.P. Retailing and Marketing" }, work: { en: "Public address and access control", th: "เสียงประกาศและควบคุมการเข้า-ออก" } },
+    clients: 3,
+    systems: [
+      { name: { en: "Fire suppression", th: "ดับเพลิงอัตโนมัติ" }, clients: 2 },
+      { name: { en: "Public address and access control", th: "เสียงประกาศและควบคุมการเข้า-ออก" }, clients: 1 },
     ],
     projects: [],
   },
   {
     name: { en: "Local government", th: "หน่วยงานท้องถิ่น" },
-    clients: [
-      { name: { en: "Ban Suan Municipality, Chonburi", th: "เทศบาลบ้านสวน จ.ชลบุรี" }, work: { en: "Public address and access control", th: "เสียงประกาศและควบคุมการเข้า-ออก" } },
+    clients: 1,
+    systems: [
+      { name: { en: "Public address and access control", th: "เสียงประกาศและควบคุมการเข้า-ออก" }, clients: 1 },
     ],
     projects: [],
   },

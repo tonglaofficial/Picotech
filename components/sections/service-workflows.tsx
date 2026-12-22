@@ -40,8 +40,8 @@ export function ServiceWorkflows() {
               </h2>
               <p className="mt-2 text-slate-600">
                 <Bi
-                  en="For example, upgrading the fire alarm and fire suppression systems at the Saraburi oil depot of PTT Oil and Retail Business."
-                  th="เช่น งานปรับปรุงระบบแจ้งเหตุเพลิงไหม้และระบบดับเพลิง คลังน้ำมันสระบุรี ของ ปตท. น้ำมันและการค้าปลีก"
+                  en="For example, upgrading the fire alarm and fire suppression systems at 1 oil depot."
+                  th="เช่น งานปรับปรุงระบบแจ้งเหตุเพลิงไหม้และระบบดับเพลิง คลังน้ำมัน 1 แห่ง"
                 />
               </p>
             </div>
@@ -51,8 +51,8 @@ export function ServiceWorkflows() {
               </h2>
               <p className="mt-2 text-slate-600">
                 <Bi
-                  en="For example, maintaining CCTV at 15 NGV mother stations for PTT."
-                  th="เช่น งานบำรุงรักษาระบบ CCTV ในสถานีก๊าซธรรมชาติหลัก NGV 15 สถานี ของ ปตท."
+                  en="For example, maintaining CCTV at 15 natural gas stations."
+                  th="เช่น งานบำรุงรักษาระบบ CCTV สถานีก๊าซธรรมชาติ 15 แห่ง"
                 />
               </p>
             </div>

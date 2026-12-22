@@ -34,8 +34,8 @@ export const siteInfo: SiteInfo = {
 export const stats: Stat[] = [
   { to: 26, suffix: "", label: { en: "Years since registration in 2000", th: "ปี นับจากจดทะเบียนปี 2543" } },
   { to: 7, suffix: "", label: { en: "Core systems", th: "ระบบหลักที่ให้บริการ" } },
-  { to: 11, suffix: "", label: { en: "BTS stations with our fire alarm work", th: "สถานี BTS งานระบบแจ้งเหตุเพลิงไหม้" } },
-  { to: 15, suffix: "", label: { en: "PTT NGV stations with our CCTV work", th: "สถานี NGV ของ ปตท. งานระบบ CCTV" } },
+  { to: 11, suffix: "", label: { en: "Rail stations with our fire alarm work", th: "สถานีรถไฟฟ้า งานระบบแจ้งเหตุเพลิงไหม้" } },
+  { to: 15, suffix: "", label: { en: "Natural gas stations with our CCTV work", th: "สถานีก๊าซธรรมชาติ งานระบบ CCTV" } },
 ]
 
 export const heroSlides: HeroSlide[] = [
@@ -67,8 +67,8 @@ export const heroSlides: HeroSlide[] = [
   },
   {
     title: {
-      en: "Fire alarm work at 11 BTS stations and fuel depots in several provinces",
-      th: "งานระบบแจ้งเหตุเพลิงไหม้ที่ BTS 11 สถานี และคลังน้ำมันหลายจังหวัด",
+      en: "Fire alarm work at 11 rail stations and 4 fuel depots",
+      th: "งานระบบแจ้งเหตุเพลิงไหม้สถานีรถไฟฟ้า 11 สถานี และคลังน้ำมัน 4 แห่ง",
     },
     body: {
       en: "Founded in Bangkok in 2000 on one principle: fire protection deserves real engineering rigour. That principle hasn't changed.",

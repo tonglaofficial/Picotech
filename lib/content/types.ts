@@ -52,15 +52,16 @@ export type HeroSlide = {
 
 export type Milestone = { year: Localized; title: Localized; body: Localized }
 
-export type ReferenceProject = { year: Localized; client: Localized; work: Localized }
-
-export type SectorClient = { name: Localized; work: Localized }
+export type DocumentedProject = { year: Localized; work: Localized; count?: Localized }
 
 export type ClientSector = {
   name: Localized
-  clients: SectorClient[]
+  /** Number of client organisations. Never publish client names or site locations. */
+  clients: number
+  /** Clients per system; one client can appear under several systems. */
+  systems: { name: Localized; clients: number }[]
   /** Work in this sector backed by a contract, purchase order or certificate. */
-  projects: ReferenceProject[]
+  projects: DocumentedProject[]
 }
 
 export type IsoCertificate = {

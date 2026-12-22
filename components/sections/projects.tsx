@@ -15,6 +15,7 @@ const standards = [
 
 export function Projects() {
   const { clientSectors } = getCompanyProfile()
+  const total = clientSectors.reduce((n, s) => n + s.clients, 0)
   return (
     <section id="projects" className="scroll-mt-16 py-24">
       <div className="mx-auto max-w-6xl px-6">
@@ -24,8 +25,14 @@ export function Projects() {
             <Bi en="Our work" th="ผลงานที่ผ่านมา" />
           </span>
           <h2 className="text-3xl font-semibold text-navy-900 md:text-4xl">
-            <Bi en="Clients by type of business" th="ลูกค้าแยกตามประเภทธุรกิจ" />
+            <Bi en="Work by type of business" th="ผลงานแยกตามประเภทธุรกิจ" />
           </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-slate-600">
+            <Bi
+              en={`${total} client organisations. Counts are clients per system; one client may use several.`}
+              th={`ลูกค้า ${total} องค์กร ตัวเลขคือจำนวนองค์กรในแต่ละระบบ โดยหนึ่งองค์กรอาจมีหลายระบบ`}
+            />
+          </p>
         </Reveal>
         <Reveal>
           <div className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
@@ -34,15 +41,15 @@ export function Projects() {
                 <h3 className="border-b-2 border-brand-blue pb-3 font-heading text-lg font-semibold text-navy-900">
                   <L text={s.name} />
                 </h3>
-                <ul className="mt-4 space-y-3">
-                  {s.clients.map((c) => (
-                    <li key={c.name.en}>
-                      <span className="block text-navy-900">
-                        <L text={c.name} />
-                      </span>
-                      <span className="block text-sm text-slate-500">
-                        <L text={c.work} />
-                      </span>
+                <p className="mt-4 text-slate-600">
+                  <span className="mr-2 font-heading text-4xl font-semibold text-navy-900">{s.clients}</span>
+                  <Bi en={s.clients === 1 ? "client" : "clients"} th="องค์กร" />
+                </p>
+                <ul className="mt-4 space-y-2 text-sm text-slate-600">
+                  {s.systems.map((y) => (
+                    <li key={y.name.en} className="flex justify-between gap-4">
+                      <L text={y.name} />
+                      <span className="font-heading font-semibold text-navy-900">{y.clients}</span>
                     </li>
                   ))}
                 </ul>
@@ -74,15 +81,16 @@ export function Projects() {
                   </h3>
                   <ol className="space-y-5">
                     {s.projects.map((p) => (
-                      <li key={p.client.en + p.work.en} className="grid gap-x-6 gap-y-1 sm:grid-cols-[1fr_7rem]">
-                        <div>
-                          <p className="text-navy-900">
-                            <L text={p.work} />
-                          </p>
-                          <p className="text-sm text-slate-500">
-                            <L text={p.client} />
-                          </p>
-                        </div>
+                      <li
+                        key={p.year.en + p.work.en}
+                        className="grid gap-x-6 gap-y-1 sm:grid-cols-[1fr_5rem_6rem]"
+                      >
+                        <p className="text-navy-900">
+                          <L text={p.work} />
+                        </p>
+                        <span className="font-heading text-sm font-semibold text-navy-900 sm:text-right">
+                          {p.count && <L text={p.count} />}
+                        </span>
                         <span className="font-heading text-sm font-semibold text-brand-green-deep sm:text-right">
                           <L text={p.year} />
                         </span>

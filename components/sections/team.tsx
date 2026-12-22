@@ -46,15 +46,15 @@ export function Team() {
         <Reveal>
           <figure className="mx-auto mt-12 max-w-4xl">
             <Image
-              src="/team-egat.jpg"
+              src="/team-panel-inspection.jpg"
               alt=""
-              width={1062}
-              height={525}
+              width={1600}
+              height={989}
               sizes="(min-width: 896px) 896px, 100vw"
               className="w-full rounded-2xl"
             />
             <figcaption className="mt-3 text-center text-sm text-slate-500">
-              <Bi en="Our team at EGAT" th="ทีมงานที่ กฟผ. (EGAT)" />
+              <Bi en="Our technician inspecting a control panel" th="ช่างของเราตรวจตู้ควบคุมระบบ" />
             </figcaption>
           </figure>
         </Reveal>

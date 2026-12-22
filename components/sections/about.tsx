@@ -31,9 +31,9 @@ const values = [
     en: "Partners, not vendors",
     th: "พันธมิตร ไม่ใช่แค่ผู้ขาย",
     descEn:
-"Our work continues after handover, such as the 5-year CCTV installation and maintenance contract covering 8 depots for PTT Digital Solutions.",
+"Our work continues after handover, such as the 5-year CCTV installation and maintenance contract covering 8 fuel depots and refuelling stations.",
     descTh:
-      "งานของเราไม่จบที่วันส่งมอบ เช่น สัญญา 5 ปีติดตั้งและบำรุงรักษาระบบ CCTV 8 คลัง ให้ PTT Digital Solutions",
+      "งานของเราไม่จบที่วันส่งมอบ เช่น สัญญา 5 ปีติดตั้งและบำรุงรักษาระบบ CCTV คลังน้ำมันและสถานีเติมน้ำมันอากาศยาน 8 แห่ง",
   },
 ]
 
