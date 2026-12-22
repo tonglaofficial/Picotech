@@ -1,6 +1,7 @@
 "use client"
 
 import React, { createContext, useContext, useEffect, useState } from "react"
+import { Globe } from "lucide-react"
 
 type Lang = "en" | "th"
 
@@ -53,28 +54,19 @@ export function L({ text }: { text: { en: string; th: string } }) {
   return <>{lang === "th" ? text.th : text.en}</>
 }
 
-/** EN/ไทย pill toggle — sits at the right end of SiteHeader. */
+/** Globe button that switches EN/ไทย — sits at the right end of SiteHeader, dimmed like the nav links. */
 export function LangToggle() {
   const { lang, setLang } = useLang()
+  const label = lang === "th" ? "Switch to English" : "เปลี่ยนเป็นภาษาไทย"
   return (
-    <div
-      role="group"
-      aria-label="Language"
-      className="flex overflow-hidden rounded-full border border-white/25 bg-navy-950/70 backdrop-blur"
+    <button
+      type="button"
+      aria-label={label}
+      title={label}
+      onClick={() => setLang(lang === "th" ? "en" : "th")}
+      className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center opacity-65 transition-opacity duration-200 hover:opacity-100 focus-visible:opacity-100"
     >
-      {(["en", "th"] as const).map((l) => (
-        <button
-          key={l}
-          type="button"
-          aria-pressed={lang === l}
-          onClick={() => setLang(l)}
-          className={`cursor-pointer px-4 py-1.5 text-xs font-semibold tracking-wider transition-colors ${
-            lang === l ? "bg-brand-blue text-white" : "text-slate-300 hover:text-white"
-          }`}
-        >
-          {l === "en" ? "EN" : "ไทย"}
-        </button>
-      ))}
-    </div>
+      <Globe size={22} strokeWidth={1.8} />
+    </button>
   )
 }

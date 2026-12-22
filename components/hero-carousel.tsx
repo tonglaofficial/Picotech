@@ -115,10 +115,10 @@ export function HeroCarousel() {
               </video>
             )
           })}
-          {/* readability gradients: left edge + bottom-up */}
+          {/* readability gradients: behind the text side + bottom-up */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy-950/90 via-navy-950/30 to-transparent"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy-950/90 md:bg-gradient-to-l via-navy-950/30 to-transparent"
           />
           <div
             aria-hidden="true"
@@ -138,7 +138,7 @@ export function HeroCarousel() {
       <svg
         aria-hidden="true"
         viewBox="0 0 900 320"
-        className="pointer-events-none absolute left-1/2 top-6 w-[900px] max-w-none -translate-x-1/2"
+        className="pointer-events-none absolute left-1/2 top-6 w-[900px] max-w-none -translate-x-1/2 md:left-auto md:right-0 md:translate-x-0"
       >
         <defs>
           <filter id="hero-glow" x="-50%" y="-50%" width="200%" height="200%">
@@ -155,9 +155,9 @@ export function HeroCarousel() {
         className="pointer-events-none absolute inset-0 opacity-40 [background-image:linear-gradient(rgba(255,255,255,.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.05)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(800px_500px_at_50%_40%,#000_30%,transparent_75%)]"
       />
 
-      <div className="relative mx-auto w-full max-w-5xl px-6 py-24">
+      <div className="relative w-full px-6 py-24 md:px-8">
         {/* content sits directly on the background liquid-glass layer — no front frame */}
-        <div className="mx-auto grid grid-cols-1 max-w-2xl px-7 py-10 text-center md:px-12 md:py-12">
+        <div className="mx-auto grid max-w-2xl grid-cols-1 px-7 py-10 text-center md:mr-0 md:px-0 md:py-12 md:text-right">
           {slides.map((s, i) => {
             const isActive = i === index
             const isLeaving = !isActive && i === prevIndex
@@ -183,12 +183,12 @@ export function HeroCarousel() {
                 <Title className="text-balance text-[1.625rem] font-bold leading-tight text-white md:text-4xl">
                   {tl(s.title)}
                 </Title>
-                <p className="mx-auto mt-4 max-w-lg text-base text-slate-300 md:text-lg">
+                <p className="mx-auto mt-4 max-w-lg text-base md:mr-0 text-slate-300 md:text-lg">
                   <L text={s.body} />
                 </p>
 
                 {/* proof row — years, projects, emergency coverage */}
-                <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-sm text-slate-300">
+                <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 md:justify-end gap-y-1.5 text-sm text-slate-300">
                   {cardStats.map((stat, si) => {
                     const Icon = statIcons[si]
                     return (
@@ -226,7 +226,7 @@ export function HeroCarousel() {
         </div>
 
         {/* controls */}
-        <div className="relative mt-10 flex items-center justify-center gap-6">
+        <div className="relative mt-10 flex items-center justify-center gap-6 md:justify-end">
           <button
             type="button"
             aria-label={t("Previous slide", "สไลด์ก่อนหน้า")}
@@ -261,7 +261,7 @@ export function HeroCarousel() {
         </div>
 
         {/* scroll cue */}
-        <div className="mt-10 flex flex-col items-center gap-1 text-slate-400">
+        <div className="mt-10 flex flex-col items-center gap-1 text-slate-400 md:items-end">
           <ChevronDown size={18} className="animate-bounce" />
           <span className="text-xs">
             <Bi en="Scroll for more" th="เลื่อนดูเพิ่มเติม" />
