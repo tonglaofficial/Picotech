@@ -49,8 +49,8 @@ export function CompanyTeaser() {
             </h2>
             <p className="mt-5 text-slate-300">
               <Bi
-                en="Pico Technology World began as a small team of engineers who believed fire protection in Thailand deserved real engineering rigour. Twenty-five years and 500+ projects later, that principle hasn't changed."
-                th="พิโคเทคโนโลยีเวิลด์เริ่มต้นจากทีมวิศวกรกลุ่มเล็ก ๆ ที่เชื่อว่างานป้องกันอัคคีภัยในไทยสมควรได้รับความเข้มงวดทางวิศวกรรมอย่างแท้จริง ยี่สิบห้าปีกับอีกกว่า 500 โครงการผ่านไป หลักการนั้นไม่เคยเปลี่ยน"
+                en="Pico Technology World began as a small team of engineers who believed fire protection in Thailand deserved real engineering rigour. More than 25 years later, that principle hasn't changed."
+                th="พิโคเทคโนโลยีเวิลด์เริ่มต้นจากทีมวิศวกรกลุ่มเล็ก ๆ ที่เชื่อว่างานป้องกันอัคคีภัยในไทยสมควรได้รับความเข้มงวดทางวิศวกรรมอย่างแท้จริง กว่า 25 ปีผ่านไป หลักการนั้นไม่เคยเปลี่ยน"
               />
             </p>
             <Link

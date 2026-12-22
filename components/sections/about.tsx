@@ -1,46 +1,8 @@
 "use client"
 
-import Image from "next/image"
-import { Bi } from "@/components/language"
+import { Bi, L } from "@/components/language"
 import { Reveal } from "@/components/reveal"
-
-const timeline = [
-  {
-    year: "2000",
-    en: "Founded in Bangkok",
-    th: "ก่อตั้งในกรุงเทพฯ",
-    descEn: "Company established, focusing on fire alarm installation for commercial buildings.",
-    descTh: "ก่อตั้งบริษัท มุ่งเน้นงานติดตั้งระบบแจ้งเหตุเพลิงไหม้สำหรับอาคารพาณิชย์",
-  },
-  {
-    year: "2005",
-    en: "Full suppression capability",
-    th: "ขยายสู่ระบบดับเพลิงครบวงจร",
-    descEn: "Expanded into sprinkler systems, fire pumps and clean agent suppression.",
-    descTh: "ขยายบริการสู่ระบบสปริงเกลอร์ เครื่องสูบน้ำดับเพลิง และระบบสารสะอาด",
-  },
-  {
-    year: "2012",
-    en: "In-house design department",
-    th: "จัดตั้งฝ่ายออกแบบภายใน",
-    descEn: "Licensed engineers and hydraulic calculation capability brought fully in-house.",
-    descTh: "มีวิศวกรใบอนุญาตและทีมคำนวณไฮดรอลิกประจำบริษัทอย่างเต็มรูปแบบ",
-  },
-  {
-    year: "2018",
-    en: "Critical facilities practice",
-    th: "เชี่ยวชาญสถานที่สำคัญยิ่งยวด",
-    descEn: "Specialised team for data centers, hospitals and mission-critical sites.",
-    descTh: "ทีมเฉพาะทางสำหรับศูนย์ข้อมูล โรงพยาบาล และสถานที่ที่หยุดไม่ได้",
-  },
-  {
-    year: "2025",
-    en: "500+ projects delivered",
-    th: "ส่งมอบมากกว่า 500 โครงการ",
-    descEn: "Serving clients nationwide with 120+ buildings under maintenance contracts.",
-    descTh: "ให้บริการทั่วประเทศ พร้อมอาคารกว่า 120 แห่งภายใต้สัญญาบำรุงรักษา",
-  },
-]
+import { getCompanyProfile } from "@/lib/content"
 
 const values = [
   {
@@ -69,13 +31,14 @@ const values = [
     en: "Partners, not vendors",
     th: "พันธมิตร ไม่ใช่แค่ผู้ขาย",
     descEn:
-      "Many clients have been with us for over 15 years. We design systems we're proud to maintain for decades.",
+"Our work continues after handover, such as the 5-year CCTV installation and maintenance contract covering 8 depots for PTT Digital Solutions.",
     descTh:
-      "ลูกค้าจำนวนมากอยู่กับเรามานานกว่า 15 ปี เราออกแบบระบบที่เราภูมิใจจะดูแลต่อไปอีกหลายสิบปี",
+      "งานของเราไม่จบที่วันส่งมอบ เช่น สัญญา 5 ปีติดตั้งและบำรุงรักษาระบบ CCTV 8 คลัง ให้ PTT Digital Solutions",
   },
 ]
 
 export function About() {
+  const { companyFacts, isoCertificates, milestones, mission } = getCompanyProfile()
   return (
     <section id="about" className="bg-white py-24">
       <div className="mx-auto max-w-6xl px-6">
@@ -93,40 +56,40 @@ export function About() {
             </p>
             <p className="mt-4 text-slate-600">
               <Bi
-                en="Twenty-five years later, that principle hasn't changed. Our name — and the globe in our logo — reflects our founding ambition: bringing world-class fire safety technology and standards to Thailand."
-                th="ยี่สิบห้าปีผ่านไป หลักการนั้นไม่เคยเปลี่ยน ชื่อบริษัทและลูกโลกในโลโก้ของเรา สะท้อนความมุ่งมั่นตั้งแต่ก่อตั้ง: นำเทคโนโลยีและมาตรฐานความปลอดภัยอัคคีภัยระดับโลกมาสู่ประเทศไทย"
+                en="More than 25 years later, that principle hasn't changed. Our name — and the globe in our logo — reflects our founding ambition: bringing world-class fire safety technology and standards to Thailand."
+                th="กว่า 25 ปีผ่านไป หลักการนั้นไม่เคยเปลี่ยน ชื่อบริษัทและลูกโลกในโลโก้ของเรา สะท้อนความมุ่งมั่นตั้งแต่ก่อตั้ง: นำเทคโนโลยีและมาตรฐานความปลอดภัยอัคคีภัยระดับโลกมาสู่ประเทศไทย"
               />
             </p>
-            <div className="mt-8 flex items-center gap-4 rounded-2xl border border-slate-200 bg-cream p-5">
-              <Image src="/logo.png" alt="Pico Technology World logo" width={64} height={64} />
-              <div>
-                <div className="font-heading font-semibold text-navy-900">
-                  <Bi
-                    en="Pico Technology World Co., Ltd."
-                    th="บริษัท พิโคเทคโนโลยีเวิลด์ จำกัด"
-                  />
+            <blockquote className="mt-8 border-l-4 border-brand-green-deep pl-5 font-heading text-lg font-semibold text-navy-900">
+              <L text={mission} />
+            </blockquote>
+            <dl className="mt-8 divide-y divide-slate-200 border-y border-slate-200 text-sm">
+              {companyFacts.map((f) => (
+                <div key={f.label.en} className="flex flex-wrap justify-between gap-x-6 gap-y-1 py-3">
+                  <dt className="text-slate-500">
+                    <L text={f.label} />
+                  </dt>
+                  <dd className="font-semibold text-navy-900">
+                    <L text={f.value} />
+                  </dd>
                 </div>
-                <div className="text-sm text-slate-500">
-                  <Bi
-                    en="Fire Protection Engineering · Bangkok"
-                    th="วิศวกรรมระบบป้องกันอัคคีภัย · กรุงเทพฯ"
-                  />
-                </div>
-              </div>
-            </div>
+              ))}
+            </dl>
           </Reveal>
 
           <Reveal delay={120}>
             <ol className="relative space-y-8 border-l-2 border-slate-200 pl-8">
-              {timeline.map((tl) => (
-                <li key={tl.year} className="relative">
+              {milestones.map((m) => (
+                <li key={m.year.en} className="relative">
                   <span className="absolute -left-[41px] top-1.5 h-4 w-4 rounded-full border-[3px] border-white bg-brand-blue shadow-[0_0_0_2px_var(--color-brand-blue)]" />
-                  <div className="font-heading font-bold text-brand-green-deep">{tl.year}</div>
+                  <div className="font-heading font-bold text-brand-green-deep">
+                    <L text={m.year} />
+                  </div>
                   <h3 className="mt-0.5 font-heading text-lg font-semibold text-navy-900">
-                    <Bi en={tl.en} th={tl.th} />
+                    <L text={m.title} />
                   </h3>
                   <p className="mt-1 text-sm text-slate-600">
-                    <Bi en={tl.descEn} th={tl.descTh} />
+                    <L text={m.body} />
                   </p>
                 </li>
               ))}
@@ -152,6 +115,34 @@ export function About() {
             </Reveal>
           ))}
         </div>
+
+        {/* Certificates */}
+        <Reveal className="mt-20">
+          <h2 className="text-center text-3xl font-semibold text-navy-900">
+            <Bi en="Quality and environmental management" th="คุณภาพและสิ่งแวดล้อม" />
+          </h2>
+          <p className="mt-3 text-center text-slate-600">
+            <Bi en="Certified by GSCS International Ltd." th="ได้รับการรับรองจาก GSCS International Ltd." />
+          </p>
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {isoCertificates.map((c) => (
+              <div key={c.standard} className="rounded-2xl border border-slate-200 bg-cream p-7">
+                <h3 className="font-heading text-2xl font-bold text-navy-900">{c.standard}</h3>
+                <p className="mt-1 text-slate-600">
+                  <L text={c.title} />
+                </p>
+                <p className="mt-4 text-sm text-slate-600">
+                  <Bi en="Certificate no. " th="เลขทะเบียน " />
+                  {c.number}
+                </p>
+                <p className="mt-1 text-sm text-slate-600">
+                  <Bi en="Valid " th="มีผล " />
+                  <L text={c.validity} />
+                </p>
+              </div>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   )

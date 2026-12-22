@@ -50,6 +50,21 @@ export type HeroSlide = {
   video?: LoopVideo | null
 }
 
+export type Milestone = { year: Localized; title: Localized; body: Localized }
+
+export type ReferenceProject = { year: Localized; client: Localized; work: Localized }
+
+export type ReferenceGroup = { system: Localized; clients: Localized[] }
+
+export type IsoCertificate = {
+  standard: string
+  title: Localized
+  number: string
+  validity: Localized
+}
+
+export type CompanyFact = { label: Localized; value: Localized }
+
 export type HeroPhoto = {
   src: string
   alt: Localized

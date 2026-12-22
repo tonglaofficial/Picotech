@@ -1,19 +1,19 @@
 import type { HeroPhoto, HeroSlide, SiteInfo, Stat } from "./types"
 
-// TODO(real-data): replace placeholder phone, address details, HR email and
-// social links with confirmed company information before launch.
+// Address and phone: Company Profile 2026. TODO(real-data): confirm the inbox,
+// HR email, opening hours and social links.
 export const siteInfo: SiteInfo = {
   companyName: {
     en: "Pico Technology World Co., Ltd.",
     th: "บริษัท พิโคเทคโนโลยีเวิลด์ จำกัด",
   },
   address: {
-    en: "7/106, 7/108 Soi Ramkhamhaeng 152, Saphan Sung, Bangkok 10240",
-    th: "7/106, 7/108 ซอยรามคำแหง 152 แขวงสะพานสูง เขตสะพานสูง กรุงเทพมหานคร 10240",
+    en: "7/106, 7/108 Soi Ramkhamhaeng 152, Ratphatthana, Saphan Sung, Bangkok 10240",
+    th: "7/106, 7/108 ซอยรามคำแหง 152 แขวงราษฎร์พัฒนา เขตสะพานสูง กรุงเทพมหานคร 10240",
   },
   phone: {
-    en: "02-728-1021-2 · 24/7 emergency line for contract customers",
-    th: "02-728-1021-2 · สายด่วนฉุกเฉิน 24 ชม. สำหรับลูกค้าสัญญา",
+    en: "02-728-1021-2, 02-372-0198",
+    th: "02-728-1021-2, 02-372-0198",
   },
   email: "info@picotechnologyworld.co.th",
   hrEmail: "hr@picotechnologyworld.co.th", // TODO(real-data): confirm HR inbox
@@ -22,9 +22,7 @@ export const siteInfo: SiteInfo = {
     th: "จันทร์–ศุกร์ 8:30–17:30 · บริการฉุกเฉินตลอด 24 ชั่วโมง",
   },
   social: [
-    // TODO(real-data): real profile URLs
-    { label: "Facebook", href: "https://facebook.com" },
-    { label: "LINE", href: "https://line.me" },
+    // TODO(real-data): add the real Facebook and LINE URLs; the footer shows them once listed.
   ],
   web3formsAccessKey: "", // TODO(real-data): create a free key at web3forms.com
   // TODO(real-data): replace with looping work-process footage of Pico crews when available
@@ -32,16 +30,12 @@ export const siteInfo: SiteInfo = {
   heroVideo: { src: "/hero-globe.mp4", poster: null },
 }
 
-// TODO(real-data): confirm figures with the company before launch.
+// Figures from the Company Profile 2026.
 export const stats: Stat[] = [
-  { to: 25, suffix: "+", label: { en: "Years of experience", th: "ปีแห่งประสบการณ์" } },
-  { to: 500, suffix: "+", label: { en: "Projects completed", th: "โครงการที่ส่งมอบสำเร็จ" } },
-  {
-    to: 120,
-    suffix: "+",
-    label: { en: "Buildings under maintenance", th: "อาคารภายใต้สัญญาบำรุงรักษา" },
-  },
-  { to: 24, suffix: "/7", label: { en: "Emergency support", th: "บริการฉุกเฉินตลอดเวลา" } },
+  { to: 26, suffix: "", label: { en: "Years since registration in 2000", th: "ปี นับจากจดทะเบียนปี 2543" } },
+  { to: 7, suffix: "", label: { en: "Core systems", th: "ระบบหลักที่ให้บริการ" } },
+  { to: 11, suffix: "", label: { en: "BTS stations with our fire alarm work", th: "สถานี BTS งานระบบแจ้งเหตุเพลิงไหม้" } },
+  { to: 15, suffix: "", label: { en: "PTT NGV stations with our CCTV work", th: "สถานี NGV ของ ปตท. งานระบบ CCTV" } },
 ]
 
 export const heroSlides: HeroSlide[] = [
@@ -73,15 +67,15 @@ export const heroSlides: HeroSlide[] = [
   },
   {
     title: {
-      en: "From a small engineering team to 500+ projects nationwide",
-      th: "จากทีมวิศวกรกลุ่มเล็ก สู่กว่า 500 โครงการทั่วประเทศ",
+      en: "Fire alarm work at 11 BTS stations and fuel depots in several provinces",
+      th: "งานระบบแจ้งเหตุเพลิงไหม้ที่ BTS 11 สถานี และคลังน้ำมันหลายจังหวัด",
     },
     body: {
       en: "Founded in Bangkok in 2000 on one principle: fire protection deserves real engineering rigour. That principle hasn't changed.",
       th: "ก่อตั้งที่กรุงเทพฯ ปี 2543 ด้วยหลักการเดียว: งานป้องกันอัคคีภัยต้องได้วิศวกรรมที่เข้มงวดจริง หลักการนั้นไม่เคยเปลี่ยน",
     },
-    ctaLabel: { en: "Read our story", th: "อ่านเรื่องราวของเรา" },
-    ctaHref: "/company",
+    ctaLabel: { en: "See our references", th: "ดูผลงานอ้างอิง" },
+    ctaHref: "/company#projects",
     video: { src: "/hero-testing.mp4", poster: null },
   },
   {

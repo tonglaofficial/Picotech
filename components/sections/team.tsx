@@ -1,10 +1,11 @@
 "use client"
 
+import Image from "next/image"
 import { Bi } from "@/components/language"
 import { Reveal } from "@/components/reveal"
-import { HardHat, PenTool, Headset, Users } from "lucide-react"
+import { HardHat, PenTool, Headset } from "lucide-react"
 
-// TODO(real-data): replace with real team structure, headcounts and photos.
+// TODO(real-data): confirm the team structure.
 const groups = [
   {
     icon: PenTool,
@@ -42,6 +43,21 @@ export function Team() {
             <Bi en="One team, single point of responsibility" th="ทีมเดียว รับผิดชอบครบทุกขั้นตอน" />
           </h2>
         </Reveal>
+        <Reveal>
+          <figure className="mx-auto mt-12 max-w-4xl">
+            <Image
+              src="/team-egat.jpg"
+              alt=""
+              width={1062}
+              height={525}
+              sizes="(min-width: 896px) 896px, 100vw"
+              className="w-full rounded-2xl"
+            />
+            <figcaption className="mt-3 text-center text-sm text-slate-500">
+              <Bi en="Our team at EGAT" th="ทีมงานที่ กฟผ. (EGAT)" />
+            </figcaption>
+          </figure>
+        </Reveal>
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {groups.map((g, i) => (
             <Reveal key={g.en} delay={i * 80}>
@@ -59,15 +75,6 @@ export function Team() {
             </Reveal>
           ))}
         </div>
-        <Reveal className="mt-10 text-center text-sm text-slate-500">
-          <span className="inline-flex items-center gap-2">
-            <Users size={16} />
-            <Bi
-              en="Team photos and profiles coming soon."
-              th="ภาพและโปรไฟล์ทีมงานจะตามมาเร็ว ๆ นี้"
-            />
-          </span>
-        </Reveal>
       </div>
     </section>
   )

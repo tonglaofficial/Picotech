@@ -36,19 +36,27 @@ export function SiteFooter() {
             </Link>
           ))}
         </nav>
-        <div className="flex gap-4 text-sm">
-          {site.social.map((s) => (
-            <a
-              key={s.label}
-              href={s.href}
-              target="_blank"
-              rel="noreferrer"
-              className="transition-colors hover:text-white"
-            >
-              {s.label}
-            </a>
-          ))}
-        </div>
+        {site.social.length > 0 && (
+          <div className="flex gap-4 text-sm">
+            {site.social.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noreferrer"
+                className="transition-colors hover:text-white"
+              >
+                {s.label}
+              </a>
+            ))}
+          </div>
+        )}
+        <p className="text-xs">
+          <L text={site.address} />
+          <br />
+          <Bi en="Tel. " th="โทร. " />
+          <L text={site.phone} />
+        </p>
         <p className="text-xs">
           © 2026 <Bi en="Pico Technology World Co., Ltd. All rights reserved." th="บริษัท พิโคเทคโนโลยีเวิลด์ จำกัด สงวนลิขสิทธิ์" />
         </p>

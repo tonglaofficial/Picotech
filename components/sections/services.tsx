@@ -22,6 +22,7 @@ const systems = [
     th: "Fire Alarm System (FA)",
     descEn: "Fire alarm & detection",
     descTh: "ระบบแจ้งเหตุเพลิงไหม้",
+    products: "Bosch · Notifier · Simplex · Ajax (Wireless)",
   },
   {
     icon: Camera,
@@ -30,6 +31,7 @@ const systems = [
     th: "CCTV",
     descEn: "Closed-circuit television",
     descTh: "โทรทัศน์วงจรปิด",
+    products: "Bosch · Hikvision · Dahua",
   },
   {
     icon: Droplets,
@@ -38,6 +40,7 @@ const systems = [
     th: "Fire Suppression System",
     descEn: "Automatic fire suppression",
     descTh: "ระบบดับเพลิงอัตโนมัติ",
+    products: "FK-5-1-12 (Novec 1230)",
   },
   {
     icon: Presentation,
@@ -46,6 +49,7 @@ const systems = [
     th: "Conference System",
     descEn: "Meeting room systems",
     descTh: "ระบบชุดประชุม",
+    products: "Bosch · TOA · ITC",
   },
   {
     icon: Fingerprint,
@@ -54,14 +58,16 @@ const systems = [
     th: "Access Control System",
     descEn: "Entry & exit access control",
     descTh: "ระบบควบคุมการผ่านเข้า-ออก",
+    products: "Bosch · Honeywell · HID",
   },
   {
     icon: LayoutDashboard,
     accent: "green",
-    en: "Operation Command Center (OCC)",
-    th: "Operation Command Center (OCC)",
-    descEn: "Screen & control equipment management",
-    descTh: "ระบบการจัดการจอและอุปกรณ์ควบคุม",
+    en: "KVM Solution (OCC)",
+    th: "KVM Solution (OCC)",
+    descEn: "Computer & control equipment management for control rooms",
+    descTh: "ระบบจัดการคอมพิวเตอร์และอุปกรณ์ควบคุม สำหรับห้องควบคุม",
+    products: "ihse",
   },
   {
     icon: Volume2,
@@ -70,6 +76,7 @@ const systems = [
     th: "Public Address System (PA)",
     descEn: "Public address announcement system",
     descTh: "ระบบเสียงประกาศ",
+    products: "Bosch · TOA · ITC",
   },
   {
     icon: Wifi,
@@ -78,6 +85,7 @@ const systems = [
     th: "IoT Solution",
     descEn: "Device & sensor management",
     descTh: "ระบบจัดการอุปกรณ์และเซ็นเซอร์",
+    products: "",
   },
 ] as const
 
@@ -120,6 +128,7 @@ export function WhatWeDo() {
                   <p className="mt-0.5 text-sm text-slate-400">
                     <Bi en={s.descEn} th={s.descTh} />
                   </p>
+                  {s.products && <p className="mt-1.5 text-sm text-slate-300">{s.products}</p>}
                 </div>
               </div>
             </Reveal>

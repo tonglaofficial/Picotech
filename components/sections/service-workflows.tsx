@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import Link from "next/link"
 import { Bi } from "@/components/language"
 import { PageHero } from "@/components/page-hero"
@@ -22,6 +23,44 @@ export function ServiceWorkflows() {
       />
 
       <WhatWeDo />
+
+      {/* Service examples (Company Profile 2026) */}
+      <section className="mx-auto max-w-6xl px-6 pt-20">
+        <Reveal className="grid items-center gap-10 md:grid-cols-[1.618fr_1fr]">
+          <Image
+            src="/service-cctv.jpg"
+            alt=""
+            width={1285}
+            height={950}
+            sizes="(min-width: 768px) 60vw, 100vw"
+            className="aspect-[1.618] w-full rounded-2xl object-cover"
+          />
+          <div className="space-y-8">
+            <div>
+              <h2 className="text-2xl font-semibold text-navy-900">
+                <Bi en="Installation and upgrades" th="ติดตั้งและปรับปรุง" />
+              </h2>
+              <p className="mt-2 text-slate-600">
+                <Bi
+                  en="For example, upgrading the fire alarm and fire suppression systems at the Saraburi oil depot of PTT Oil and Retail Business."
+                  th="เช่น งานปรับปรุงระบบแจ้งเหตุเพลิงไหม้และระบบดับเพลิง คลังน้ำมันสระบุรี ของ ปตท. น้ำมันและการค้าปลีก"
+                />
+              </p>
+            </div>
+            <div>
+              <h2 className="text-2xl font-semibold text-navy-900">
+                <Bi en="Preventive maintenance" th="ซ่อมบำรุงเชิงป้องกัน" />
+              </h2>
+              <p className="mt-2 text-slate-600">
+                <Bi
+                  en="For example, maintaining CCTV at 15 NGV mother stations for PTT."
+                  th="เช่น งานบำรุงรักษาระบบ CCTV ในสถานีก๊าซธรรมชาติหลัก NGV 15 สถานี ของ ปตท."
+                />
+              </p>
+            </div>
+          </div>
+        </Reveal>
+      </section>
 
       <div className="mx-auto mt-16 max-w-6xl px-6 pb-24">
         <Reveal className="rounded-2xl bg-gradient-to-br from-navy-900 to-navy-800 p-10 text-center">

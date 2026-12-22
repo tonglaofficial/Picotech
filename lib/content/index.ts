@@ -7,6 +7,14 @@
  */
 import { workflows } from "./workflows"
 import { jobs } from "./jobs"
+import {
+  companyFacts,
+  isoCertificates,
+  milestones,
+  mission,
+  referenceGroups,
+  referenceProjects,
+} from "./company"
 import { heroPhotos, heroSlides, siteInfo, stats } from "./site"
 
 export type * from "./types"
@@ -33,4 +41,9 @@ export function getHeroSlides() {
 
 export function getHeroPhotos() {
   return heroPhotos
+}
+
+/** Facts taken from the Company Profile. */
+export function getCompanyProfile() {
+  return { companyFacts, isoCertificates, milestones, mission, referenceGroups, referenceProjects }
 }
