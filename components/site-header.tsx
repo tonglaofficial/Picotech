@@ -42,8 +42,12 @@ export function SiteHeader() {
       }`}
     >
       <div className="flex flex-wrap items-center justify-between px-4 pt-1.5 md:h-[88px] md:flex-nowrap md:pt-0 md:gap-3 md:pl-6 md:pr-5">
-        <Link href="/" aria-label={t("Pico Technology World — home", "พิโคเทคโนโลยีเวิลด์ — หน้าแรก")}>
-          <Image src="/logo-mark.png" alt="" width={80} height={80} priority className="h-[60px] w-[60px] md:h-20 md:w-20" />
+        {/* Over the Home hero on wide screens the logo hangs below the bar at its full size
+            (165px at 1440), then shrinks into the bar on scroll. */}
+        <Link href="/" className="relative block h-[60px] w-[60px] shrink-0 md:h-20 md:w-20" aria-label={t("Pico Technology World — home", "พิโคเทคโนโลยีเวิลด์ — หน้าแรก")}>
+          <Image src="/logo-mark.png" alt="" width={165} height={165} priority className={`absolute left-0 top-0 h-full w-full max-w-none origin-top-left transition-[width,height,translate] duration-300 ${
+              overHero ? "lg:h-[clamp(118px,11.46vw,165px)] lg:w-[clamp(118px,11.46vw,165px)] lg:translate-x-5 lg:translate-y-5" : ""
+            }`} />
         </Link>
         <nav
           aria-label={t("Site navigation", "เมนูหลัก")}

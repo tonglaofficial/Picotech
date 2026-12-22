@@ -248,13 +248,14 @@ html { scroll-behavior: smooth; }
 }
 
 /* Hero copy column. On wide screens its left edge sits on the golden section
-   (61.8% across); below that it is a centred (phone) or right-aligned (tablet) column. */
+   (61.8% across); below that it is a centred (phone) or right-half (tablet) column. */
 .golden-column {
   width: min(490px, 100% - 3rem);
   margin-inline: auto;
 }
 @media (min-width: 768px) {
   .golden-column {
+    width: calc(50% - 3rem);
     margin-right: 2rem;
   }
 }
@@ -263,5 +264,31 @@ html { scroll-behavior: smooth; }
     width: min(490px, 38.2% - 2.5rem);
     margin-left: 61.8%;
     margin-right: 0;
+  }
+}
+
+/* Hero footage. Phones: a square block under the header. Wider: fills the left
+   side and ends before .golden-column, melting into the navy. */
+.hero-footage {
+  position: relative;
+  margin-top: 114px;
+  aspect-ratio: 1;
+  -webkit-mask-image: linear-gradient(#000 82%, transparent);
+  mask-image: linear-gradient(#000 82%, transparent);
+}
+@media (min-width: 768px) {
+  .hero-footage {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 50%;
+    margin-top: 0;
+    aspect-ratio: auto;
+    -webkit-mask-image: linear-gradient(to right, #000 82%, transparent);
+    mask-image: linear-gradient(to right, #000 82%, transparent);
+  }
+}
+@media (min-width: 1280px) {
+  .hero-footage {
+    width: calc(61.8% - 2rem);
   }
 }

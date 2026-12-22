@@ -50,7 +50,7 @@ export const heroSlides: HeroSlide[] = [
     },
     ctaLabel: { en: "Contact us", th: "ติดต่อ" },
     ctaHref: "/contact",
-    video: { src: "/hero-detector-install.mp4", poster: null },
+    video: { src: "/hero-steady-install.mp4", poster: "/hero-steady-install.jpg" },
   },
   {
     title: {
@@ -63,7 +63,7 @@ export const heroSlides: HeroSlide[] = [
     },
     ctaLabel: { en: "See our services", th: "ดูบริการของเรา" },
     ctaHref: "/services",
-    video: { src: "/hero-panel-work.mp4", poster: null },
+    video: { src: "/hero-steady-process.mp4", poster: "/hero-steady-process.jpg" },
   },
   {
     title: {
@@ -76,7 +76,7 @@ export const heroSlides: HeroSlide[] = [
     },
     ctaLabel: { en: "See our references", th: "ดูผลงานอ้างอิง" },
     ctaHref: "/company#projects",
-    video: { src: "/hero-testing.mp4", poster: null },
+    video: { src: "/hero-steady-systems.mp4", poster: "/hero-steady-systems.jpg" },
   },
   {
     title: {
@@ -89,7 +89,7 @@ export const heroSlides: HeroSlide[] = [
     },
     ctaLabel: { en: "See open positions", th: "ดูตำแหน่งงานที่เปิดรับ" },
     ctaHref: "/careers",
-    video: { src: "/hero-scaffolding-team.mp4", poster: null },
+    video: { src: "/hero-steady-team.mp4", poster: "/hero-steady-team.jpg" },
   },
 ]
 
