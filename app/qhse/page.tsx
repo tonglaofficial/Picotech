@@ -15,7 +15,7 @@ export default function QhsePage() {
         title={{ en: "Quality, Health, Safety and Environment", th: "คุณภาพ อาชีว\u2060อนามัย ความ\u2060ปลอดภัย และสิ่งแวดล้อม" }}
         body={{
           en: "How we look after the quality of our work, our people and the environment.",
-          th: "แนวทางดูแลคุณภาพงาน ทีมงาน และสิ่งแวดล้อมของเรา",
+          th: "แนวทางดูแลคุณภาพงาน ทีม\u2060งาน และสิ่งแวดล้อมของเรา",
         }}
       />
       <Qhse />
