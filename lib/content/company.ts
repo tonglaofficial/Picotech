@@ -56,6 +56,7 @@ export const milestones: Milestone[] = [
  */
 export const clientSectors: ClientSector[] = [
   {
+    kind: "industrial",
     name: { en: "Industrial", th: "อุตสาหกรรมและโรงงาน" },
     clients: 7,
     systems: [
@@ -66,6 +67,7 @@ export const clientSectors: ClientSector[] = [
     projects: [],
   },
   {
+    kind: "energy",
     name: { en: "Energy and utilities", th: "พลังงานและสาธารณูปโภค" },
     clients: 7,
     systems: [
@@ -133,6 +135,7 @@ export const clientSectors: ClientSector[] = [
     ],
   },
   {
+    kind: "hospital",
     name: { en: "Hospitals", th: "โรงพยาบาล" },
     clients: 2,
     systems: [
@@ -141,6 +144,7 @@ export const clientSectors: ClientSector[] = [
     projects: [],
   },
   {
+    kind: "education",
     name: { en: "Education", th: "สถานศึกษา" },
     clients: 3,
     systems: [
@@ -168,6 +172,7 @@ export const clientSectors: ClientSector[] = [
     ],
   },
   {
+    kind: "transport",
     name: { en: "Transport and telecom", th: "ขนส่งและโทรคมนาคม" },
     clients: 3,
     systems: [
@@ -187,6 +192,7 @@ export const clientSectors: ClientSector[] = [
     ],
   },
   {
+    kind: "bank",
     name: { en: "Banks", th: "ธนาคาร" },
     clients: 3,
     systems: [
@@ -197,6 +203,7 @@ export const clientSectors: ClientSector[] = [
     projects: [],
   },
   {
+    kind: "commercial",
     name: { en: "Commercial and retail", th: "อาคารพาณิชย์และค้าปลีก" },
     clients: 3,
     systems: [
@@ -206,6 +213,7 @@ export const clientSectors: ClientSector[] = [
     projects: [],
   },
   {
+    kind: "government",
     name: { en: "Local government", th: "หน่วยงานท้องถิ่น" },
     clients: 1,
     systems: [

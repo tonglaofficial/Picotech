@@ -2,6 +2,7 @@
 
 import { Bi, L } from "@/components/language"
 import { Reveal } from "@/components/reveal"
+import { SectorGraphic } from "@/components/sector-graphic"
 import { ShieldCheck } from "lucide-react"
 import { getCompanyProfile } from "@/lib/content"
 
@@ -16,6 +17,7 @@ const standards = [
 export function Projects() {
   const { clientSectors } = getCompanyProfile()
   const total = clientSectors.reduce((n, s) => n + s.clients, 0)
+  const scaleMax = Math.max(...clientSectors.flatMap((s) => s.systems.map((y) => y.clients)))
   return (
     <section id="projects" className="scroll-mt-16 py-24">
       <div className="mx-auto max-w-6xl px-6">
@@ -38,18 +40,28 @@ export function Projects() {
           <div className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             {clientSectors.map((s) => (
               <div key={s.name.en}>
-                <h3 className="border-b-2 border-brand-blue pb-3 font-heading text-lg font-semibold text-navy-900">
+                <SectorGraphic kind={s.kind} className="block h-24 w-auto lg:h-auto lg:w-full" />
+                <h3 className="border-t-2 border-brand-blue pt-4 font-heading text-lg font-semibold text-navy-900">
                   <L text={s.name} />
                 </h3>
-                <p className="mt-4 text-slate-600">
+                <p className="mt-2 text-slate-600">
                   <span className="mr-2 font-heading text-4xl font-semibold text-navy-900">{s.clients}</span>
                   <Bi en={s.clients === 1 ? "client" : "clients"} th="องค์กร" />
                 </p>
-                <ul className="mt-4 space-y-2 text-sm text-slate-600">
+                <ul className="mt-4 space-y-3 text-sm text-slate-600">
                   {s.systems.map((y) => (
-                    <li key={y.name.en} className="flex justify-between gap-4">
-                      <L text={y.name} />
-                      <span className="font-heading font-semibold text-navy-900">{y.clients}</span>
+                    <li key={y.name.en}>
+                      <span className="flex justify-between gap-4">
+                        <L text={y.name} />
+                        <span className="font-heading font-semibold text-navy-900">{y.clients}</span>
+                      </span>
+                      {/* Same scale in every sector, so bars compare across the grid. */}
+                      <span aria-hidden="true" className="mt-1.5 block h-1.5 bg-slate-100">
+                        <span
+                          className="block h-full rounded-r-[4px] bg-brand-blue"
+                          style={{ width: `${(y.clients / scaleMax) * 100}%` }}
+                        />
+                      </span>
                     </li>
                   ))}
                 </ul>
