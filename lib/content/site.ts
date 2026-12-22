@@ -97,7 +97,7 @@ export const heroSlides: HeroSlide[] = [
 export const heroPhotos: HeroPhoto[] = [
   {
     src: "/hero-photo-panel-board.jpg",
-    alt: { en: "Pico technicians holding a control panel board", th: "ช่างพิโคสองคนกำลังตรวจแผงวงจรในตู้ควบคุม" },
+    alt: { en: "Pico technicians holding a control panel board", th: "ช่างพิโคสองคนกำลังถือแผงวงจรของตู้ควบคุม" },
   },
   {
     src: "/hero-photo-cabinet-clean.jpg",
