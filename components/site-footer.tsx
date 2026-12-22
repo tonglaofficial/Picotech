@@ -19,7 +19,7 @@ export function SiteFooter() {
     <footer className="bg-navy-950 py-12 text-slate-400">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-6 text-center">
         <div className="flex items-center gap-3">
-          <Image src="/logo.png" alt="Pico Technology World logo" width={44} height={44} />
+          <Image src="/logo-mark.png" alt="Pico Technology World logo" width={56} height={56} />
           <span className="font-heading font-semibold text-white">
             <L text={site.companyName} />
           </span>

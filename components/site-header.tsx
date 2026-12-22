@@ -41,9 +41,9 @@ export function SiteHeader() {
         overHero ? "bg-gradient-to-b from-navy-950/70 to-transparent text-white" : "bg-cream/95 text-navy-900 shadow-sm backdrop-blur"
       }`}
     >
-      <div className="flex flex-wrap items-center justify-between px-4 md:h-20 md:flex-nowrap md:gap-3 md:pl-6 md:pr-5">
+      <div className="flex flex-wrap items-center justify-between px-4 pt-1.5 md:h-[88px] md:flex-nowrap md:pt-0 md:gap-3 md:pl-6 md:pr-5">
         <Link href="/" aria-label={t("Pico Technology World — home", "พิโคเทคโนโลยีเวิลด์ — หน้าแรก")}>
-          <Image src="/logo.png" alt="" width={72} height={72} priority className="h-14 w-14 md:h-[72px] md:w-[72px]" />
+          <Image src="/logo-mark.png" alt="" width={80} height={80} priority className="h-[60px] w-[60px] md:h-20 md:w-20" />
         </Link>
         <nav
           aria-label={t("Site navigation", "เมนูหลัก")}
